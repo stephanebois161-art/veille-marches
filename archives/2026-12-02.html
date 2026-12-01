@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Veille des marchés</title>
+<meta name="description" content="Programme du prochain jour de bourse : annonces économiques, événements, introductions en bourse et résultats d'entreprises, heures de Paris.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout : bandeau « tableau des départs » en tête, puis feuille de séance — heure en bloc à gauche, scénarios côte à côte */
+:root{
+  color-scheme:light;
+  --bg:#eef1f5; --surface:#ffffff; --ink:#121a26; --muted:#5b6677; --line:#dbe1e8;
+  --board:#0d1b2e; --board-ink:#f2f5f9; --board-muted:#8fa3bd;
+  --accent:#1e63d6; --hot:#f2a516;
+  --up:#0f8a54; --up-bg:#e7f6ee; --down:#cc3b2b; --down-bg:#fcebe8;
+  --warn:#9a6200; --warn-bg:#fff3d6;
+  --display:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}
+img{max-width:100%}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.in{max-width:900px;margin:0 auto}
+
+/* Bandeau */
+.board{background:var(--board);color:var(--board-ink)}
+.board .in{padding-block:30px 26px;display:flex;flex-direction:column;gap:18px}
+.eyebrow{font:700 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--hot);display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 4px rgba(242,165,22,.25)}
+h1{font:800 clamp(38px,8vw,64px)/.95 var(--display);margin:0;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
+h1 span{color:var(--board-muted);font-weight:600}
+.meta{font-size:13px;color:var(--board-muted);max-width:75ch}
+.meta b{color:var(--board-ink);font-weight:600}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.key{border:1px solid rgba(143,163,189,.35);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.key .h{font:700 26px/1 var(--mono);color:var(--hot);font-variant-numeric:tabular-nums}
+.key .l{font-size:13.5px;line-height:1.35;color:var(--board-ink)}
+
+/* Corps */
+main .in{padding-block:28px 56px;display:flex;flex-direction:column;gap:34px}
+.summary{font-size:16.5px;line-height:1.6;max-width:72ch;margin:0;border-left:4px solid var(--hot);padding:2px 0 2px 16px}
+section{display:flex;flex-direction:column;gap:12px}
+h2{font:800 26px/1.1 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h2 .n{font:700 13px/1 var(--mono);background:var(--ink);color:var(--surface);border-radius:999px;padding:5px 10px}
+h2 small{font:500 13px var(--body);text-transform:none;color:var(--muted);letter-spacing:0}
+.list{display:flex;flex-direction:column;gap:10px}
+.ev{background:var(--surface);border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:104px minmax(0,1fr);overflow:hidden}
+.ev.major{border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.t{background:#f6f8fb;border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:6px}
+.t .h{font:700 20px/1 var(--mono);font-variant-numeric:tabular-nums}
+.major .t{background:var(--ink);color:var(--surface);border-right-color:var(--ink)}
+.major .t .w{color:#c9d3e0}
+.t .w{font:600 11px/1.3 var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.body{padding:14px 16px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+.name{font:700 17px/1.3 var(--body)}
+.tk{font:700 12px/1 var(--mono);background:#e8eef8;color:var(--accent);border-radius:4px;padding:4px 6px}
+.sub{font-size:13px;color:var(--muted)}
+.nums{display:flex;flex-wrap:wrap;gap:8px}
+.num{font-size:12.5px;color:var(--muted);background:#f3f5f8;border-radius:6px;padding:5px 9px}
+.num b{color:var(--ink);font:700 13px var(--mono);font-variant-numeric:tabular-nums;margin-left:4px}
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sc div{border-radius:6px;padding:8px 10px;font-size:13.5px;line-height:1.45}
+.sc .u{background:var(--up-bg)} .sc .d{background:var(--down-bg)}
+.sc .k{display:block;font:700 11.5px/1.2 var(--body);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.sc .u .k{color:var(--up)} .sc .d .k{color:var(--down)}
+.flag{align-self:flex-start;font-size:12px;font-weight:600;color:var(--warn);background:var(--warn-bg);border-radius:4px;padding:3px 8px}
+.note{font-size:13.5px;color:var(--muted);margin:0;max-width:75ch}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:16px;color:var(--muted)}
+.empty b{color:var(--ink)}
+.sources{font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:16px}
+.sources a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:560px){
+  .ev{grid-template-columns:1fr}
+  .t{flex-direction:row;align-items:baseline;gap:10px;border-right:0;border-bottom:1px solid var(--line);padding:10px 14px}
+  .sc{grid-template-columns:1fr}
+}
+</style>
+<style id="styles-page">
+/* Layout : bandeau « tableau des départs » en tête, puis feuille de séance — heure en bloc à gauche, scénarios côte à côte */
+:root{
+  color-scheme:light;
+  --bg:#eef1f5; --surface:#ffffff; --ink:#121a26; --muted:#5b6677; --line:#dbe1e8;
+  --board:#0d1b2e; --board-ink:#f2f5f9; --board-muted:#8fa3bd;
+  --accent:#1e63d6; --hot:#f2a516;
+  --up:#0f8a54; --up-bg:#e7f6ee; --down:#cc3b2b; --down-bg:#fcebe8;
+  --warn:#9a6200; --warn-bg:#fff3d6;
+  --display:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+:root[data-theme="dark"]{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.in{max-width:900px;margin:0 auto}
+
+/* Bandeau */
+.board{background:var(--board);color:var(--board-ink)}
+.board .in{padding-block:30px 26px;display:flex;flex-direction:column;gap:18px}
+.eyebrow{font:700 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--hot);display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 4px rgba(242,165,22,.25)}
+h1{font:800 clamp(38px,8vw,64px)/.95 var(--display);margin:0;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
+h1 span{color:var(--board-muted);font-weight:600}
+.meta{font-size:13px;color:var(--board-muted);max-width:75ch}
+.meta b{color:var(--board-ink);font-weight:600}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.key{border:1px solid rgba(143,163,189,.35);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.key .h{font:700 26px/1 var(--mono);color:var(--hot);font-variant-numeric:tabular-nums}
+.key .l{font-size:13.5px;line-height:1.35;color:var(--board-ink)}
+
+/* Corps */
+main .in{padding-block:28px 56px;display:flex;flex-direction:column;gap:34px}
+.summary{font-size:16.5px;line-height:1.6;max-width:72ch;margin:0;border-left:4px solid var(--hot);padding:2px 0 2px 16px}
+section{display:flex;flex-direction:column;gap:12px}
+h2{font:800 26px/1.1 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h2 .n{font:700 13px/1 var(--mono);background:var(--ink);color:var(--surface);border-radius:999px;padding:5px 10px}
+h2 small{font:500 13px var(--body);text-transform:none;color:var(--muted);letter-spacing:0}
+h3{font:800 19px/1.1 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:8px 0 0;color:var(--ink)}
+.list{display:flex;flex-direction:column;gap:10px}
+.ev{background:var(--surface);border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:104px minmax(0,1fr);overflow:hidden}
+.ev.major{border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.t{background:#f6f8fb;border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:6px}
+.t .h{font:700 20px/1 var(--mono);font-variant-numeric:tabular-nums}
+.major .t{background:var(--ink);color:var(--surface);border-right-color:var(--ink)}
+.major .t .w{color:#c9d3e0}
+.t .w{font:600 11px/1.3 var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.body{padding:14px 16px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+.name{font:700 17px/1.3 var(--body)}
+.tk{font:700 12px/1 var(--mono);background:#e8eef8;color:var(--accent);border-radius:4px;padding:4px 6px}
+.sub{font-size:13px;color:var(--muted)}
+.txt{font-size:14px;line-height:1.5;margin:0}
+.nums{display:flex;flex-wrap:wrap;gap:8px}
+.num{font-size:12.5px;color:var(--muted);background:#f3f5f8;border-radius:6px;padding:5px 9px}
+.num b{color:var(--ink);font:700 13px var(--mono);font-variant-numeric:tabular-nums;margin-left:4px}
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sc div{border-radius:6px;padding:8px 10px;font-size:13.5px;line-height:1.45}
+.sc .u{background:var(--up-bg)} .sc .d{background:var(--down-bg)}
+.sc .k{display:block;font:700 11.5px/1.2 var(--body);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.sc .u .k{color:var(--up)} .sc .d .k{color:var(--down)}
+.flag{align-self:flex-start;font-size:12px;font-weight:600;color:var(--warn);background:var(--warn-bg);border-radius:4px;padding:3px 8px}
+.note{font-size:13.5px;color:var(--muted);margin:0;max-width:75ch}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:16px;color:var(--muted)}
+.empty b{color:var(--ink)}
+.sources{font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:16px}
+.sources a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:560px){
+  .ev{grid-template-columns:1fr}
+  .t{flex-direction:row;align-items:baseline;gap:10px;border-right:0;border-bottom:1px solid var(--line);padding:10px 14px}
+  .sc{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="board gut">
+<div class="in">
+  <div class="eyebrow">Programme du prochain jour de bourse</div>
+  <h1>Mercredi 2 décembre <span>2026</span></h1>
+  <div class="keys"><div class="key"><span class="h">14:15</span><span class="l">Emploi privé ADP (novembre) : consensus 80 000 après 86 000, premier test avant le rapport officiel de vendredi</span></div><div class="key"><span class="h">15:30</span><span class="l">Ouverture de Wall Street : réaction aux résultats de Marvell, CrowdStrike et MongoDB publiés mardi soir</span></div><div class="key"><span class="h">22:05</span><span class="l">Après la clôture : Snowflake (SNOW) et C3.ai (AI)</span></div></div>
+  <div class="meta">Mis à jour le <b>mardi 1er décembre vers 9h</b> · Heures de Paris · États-Unis et Europe sont tous deux à l'heure d'hiver : <b>décalage habituel de 6 heures</b>. Fed en période de silence avant sa réunion des 8-9 décembre (hausse de 25 pb attendue à plus de 96 %, CME). <b>Contexte :</b> lundi, S&amp;P 500 +0,65 % à 7 344,73, Nasdaq +1,45 % à 24 479,21, Dow +0,1 % (Fox Business) ; CAC 40 −0,1 % à 8 150,11. Mardi matin, Kospi +2,9 %, Nikkei +0,6 %, Hang Seng −0,8 % (AP). Or ≈ 3 626 $ et argent ≈ 42,86 $ lundi soir (Kitco) ; bitcoin ≈ 59 000 $ (Agefi-Dow Jones) ; euro ≈ 1,0896 $.</div>
+</div>
+</header>
+<main class="gut">
+<div class="in">
+
+<p class="summary"><strong>Mercredi 2 décembre, trois moments clés</strong> : l'<strong>ouverture de Wall Street à 15:30 (Impact fort)</strong>, qui digérera les résultats de <strong>Marvell, CrowdStrike et MongoDB</strong> publiés mardi soir, baromètres de la demande en puces et logiciels d'IA ; l'<strong>emploi privé ADP à 14:15</strong>, seul indicateur US d'importance 3 du jour, à une semaine de la hausse de taux attendue de la Fed ; puis, <strong>après la clôture, Snowflake et C3.ai</strong>. En toile de fond : l'audition à huis clos du directeur juridique de Nvidia sur les ventes de puces à la Chine et des ETF bitcoin sortis d'un mois de retraits record (6,2 Md$).</p>
+<section>
+<h2>Annonces économiques <span class="n">1</span> <small>États-Unis · importance 3</small></h2>
+<div class="list"><div class="ev">
+<div class="t"><span class="h">14:15</span><span class="w">Mercredi · 08:15 New York</span></div>
+<div class="body">
+<div class="top"><span class="name">Emploi privé ADP (novembre)</span><span class="sub">Importance « high » (financecalendar.com) · ADP</span></div>
+<div class="nums"><span class="num">Prévision<b>80 000</b></span><span class="num">Précédent<b>86 000 (octobre)</b></span></div>
+<p class="txt">Deuxième indicateur de la semaine de l'emploi, après le JOLTS de mardi et avant le rapport officiel (NFP, chômage) vendredi 4 décembre à 14:30 (consensus TradingView : 90 000 après 165 000).</p>
+<div class="sc"><div class="u"><span class="k">▲ Au-dessus des attentes</span>Marché du travail solide : taux US et dollar en hausse, hausse de la Fed confortée (et peut-être d'autres en 2027), pression sur l'or, l'argent, le Nasdaq et le bitcoin.</div><div class="d"><span class="k">▼ En dessous des attentes</span>Ralentissement de l'embauche : détente des taux, dollar plus faible, soutien à l'or, l'argent, aux valeurs de croissance et au bitcoin.</div></div>
+<span class="flag">investing.com inaccessible : importance 3 confirmée par financecalendar.com, mais SignalPro classe l'ADP « high » ou « medium » selon la ligne</span>
+</div></div></div>
+<p class="note">Le fichier préparé (lundi 30 novembre, 20:20) avait une liste investing.com vide (erreur 403) : recherche web faite à la place. Les stocks de pétrole EIA (16:30) sont classés « medium » et ne sont donc pas retenus. Reste de la semaine : ISM des services jeudi 3, emploi (NFP, chômage) et confiance du Michigan vendredi 4.</p>
+<span class="flag">Sources utilisées : financecalendar.com, SignalPro, TradingView (contrôle)</span>
+
+</section>
+<section>
+<h2>Autres événements <span class="n">3</span></h2>
+<div class="list"><div class="ev major">
+<div class="t"><span class="h">22:05</span><span class="w">Mardi 1er · après la clôture</span></div>
+<div class="body">
+<div class="top"><span class="name">Impact fort · Résultats de Marvell, CrowdStrike et MongoDB, publiés la veille au soir</span><span class="tk">MRVL</span><span class="tk">CRWD</span><span class="tk">MDB</span><span class="tk">AVGO</span><span class="tk">NVDA</span><span class="tk">SNOW</span><span class="sub">Communiqués des sociétés · fichier préparé</span></div>
+<div class="nums"><span class="num">MRVL, BPA prévu<b>1,10 $ (TradingView) / 0,79 $ (Nasdaq)</b></span><span class="num">MRVL, CA prévu<b>≈ 3,15 Md$</b></span><span class="num">MDB, CA prévu<b>≈ 762 M$</b></span></div>
+<p class="txt">Trois baromètres de l'IA publiés mardi soir : Marvell pour les puces sur mesure des centres de données, CrowdStrike pour la cybersécurité, MongoDB pour les logiciels cloud. Le Nasdaq vient d'enchaîner deux hausses (+1,45 % lundi, porté par Broadcom et Micron) après une chute de plus de 10 % en novembre.</p>
+<p class="txt"><b>Concerné :</b> semi-conducteurs (MRVL, AVGO, NVDA, TSM, et STMPA, SOI à Paris), logiciels et cloud (CRWD, MDB, SNOW, AI), Nasdaq.</p>
+<div class="sc"><div class="u"><span class="k">▲ Scénario haussier</span>Chiffres et prévisions au-dessus des attentes : le rebond de la tech se prolonge, soutien aux semi-conducteurs et aux logiciels avant Snowflake et C3.ai le soir.</div><div class="d"><span class="k">▼ Scénario baissier</span>Déception sur les prévisions : retour des doutes sur la rentabilité de l'IA, pression sur MRVL, les logiciels (Apollo évoque une « détresse » qui s'aggrave dans le secteur) et le Nasdaq.</div></div>
+<span class="flag">Résultats non connus à l'heure de ce programme ; consensus divergents selon les sources</span>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">Journée</span><span class="w">Mercredi · Washington</span></div>
+<div class="body">
+<div class="top"><span class="name">Le directeur juridique de Nvidia entendu à huis clos par la Chambre</span><span class="tk">NVDA</span><span class="tk">AMD</span><span class="tk">TSM</span><span class="tk">SMCI</span><span class="sub">Euronews · AP</span></div>
+<p class="txt">Après Jensen Huang mardi, Tim Teter est interrogé à huis clos sur les ventes de puces à la Chine. Huang a été réintégré PDG le 23 novembre par le conseil, qui assure, sur la foi de hauts responsables américains, que son retour « ne pose aucun risque pour la sécurité nationale » ; il reste critiqué pour une liaison avec une dirigeante de Megaspeed, société de Singapour.</p>
+<p class="txt"><b>Concerné :</b> Nvidia (NVDA) et la chaîne des puces d'IA (AMD, TSM, SMCI, AVGO), via le risque de contrôles à l'export plus stricts vers la Chine.</p>
+<div class="sc"><div class="u"><span class="k">▲ Scénario haussier</span>Pas de fuite sur des failles de sécurité : soulagement sur NVDA, déjà remonté de 1,4 % lundi après un recul de plus de 2 % en séance.</div><div class="d"><span class="k">▼ Scénario baissier</span>Fuites ou appels à restreindre les ventes de puces à la Chine : pression sur NVDA, AMD, TSM et le Nasdaq.</div></div>
+<span class="flag">Audition à huis clos : peu d'informations publiques attendues, impact incertain</span>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">Semaine</span><span class="w">30 nov. – 4 déc.</span></div>
+<div class="body">
+<div class="top"><span class="name">AWS re:Invent se poursuit à Las Vegas</span><span class="tk">AMZN</span><span class="tk">MRVL</span><span class="tk">CRWV</span><span class="tk">NBIS</span><span class="sub">Heygotrade (semaine à venir)</span></div>
+<p class="txt">La conférence d'Amazon Web Services dure jusqu'au 4 décembre : annonces possibles sur les puces maison, les capacités de calcul et les accords d'IA. Lundi, Anthropic a pris 15,9 % après avoir annoncé repousser d'au moins six semaines l'entraînement de son prochain modèle pour renforcer la sécurité (AP).</p>
+<div class="sc"><div class="u"><span class="k">▲ Annonces fortes</span>Nouveaux contrats et puces : soutien à AMZN, aux fournisseurs (MRVL, AVGO) et aux « néoclouds » (CRWV, NBIS).</div><div class="d"><span class="k">▼ Déception</span>Pas d'annonce marquante ou investissements revus à la baisse : pression sur l'infrastructure IA.</div></div>
+<span class="flag">Horaires des annonces non vérifiés</span>
+</div></div></div>
+<p class="note">Fed : période de silence, aucun discours. BCE : Christine Lagarde, qui quitte ses fonctions en février 2027, a jugé lundi que la croissance 2026 dépasserait la prévision de 0,9 %. L'inflation de la zone euro de novembre est publiée ce mardi à 11:00 (consensus 3,9 %).</p>
+
+</section>
+<section>
+<h2>Introductions en bourse <span class="n">0</span></h2>
+<div class="list"><div class="empty"><b>Rien de prévu</b> mercredi 2 décembre : aucune introduction n'est programmée cette semaine ni les suivantes au calendrier de Renaissance Capital, NYSE et Nasdaq.</div></div>
+<p class="note">Seuls quelques petits dossiers déposés fin novembre (SPAC Spirit SPAC Europa 150 M$, ALZZ, CSTS), sans date.</p>
+
+</section>
+<section>
+<h2>Résultats d&#x27;entreprises <span class="n">2</span></h2>
+<div class="list"><div class="ev">
+<div class="t"><span class="h">22:05</span><span class="w">Mercredi · après la clôture</span></div>
+<div class="body">
+<div class="top"><span class="name">Snowflake (3e trimestre 2027)</span><span class="tk">SNOW</span><span class="sub">Communiqué de la société · conférence à 23:00</span></div>
+<div class="nums"><span class="num">BPA prévu<b>0,60 $ (TradingView, ajusté) / −0,32 $ (Nasdaq)</b></span><span class="num">CA prévu<b>≈ 1,65 Md$</b></span></div>
+<p class="txt">Plateforme de données dans le cloud, très suivie pour la contribution de l'IA à la croissance de ses revenus produits ; publication le lendemain de MongoDB.</p>
+<div class="sc"><div class="u"><span class="k">▲ Au-dessus des attentes</span>Hausse de SNOW, soutien à MDB, AI et aux logiciels cloud, et au Nasdaq jeudi.</div><div class="d"><span class="k">▼ En dessous des attentes</span>Prévision de revenus produits décevante : recul de SNOW et pression sur un secteur logiciel déjà fragile.</div></div>
+<span class="flag">Heure de publication indicative (« après la clôture » confirmé par la société)</span>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">22:05</span><span class="w">Mercredi · après la clôture</span></div>
+<div class="body">
+<div class="top"><span class="name">C3.ai (2e trimestre 2027)</span><span class="tk">AI</span><span class="sub">Communiqué de la société · conférence à 23:00</span></div>
+<div class="nums"><span class="num">BPA prévu<b>−0,21 $ (TradingView) / −0,58 $ (Nasdaq, Earnings Whispers)</b></span><span class="num">CA prévu<b>≈ 53 M$</b></span></div>
+<p class="txt">Éditeur de logiciels d'IA d'entreprise en restructuration ; date confirmée par la société le 24 novembre.</p>
+<div class="sc"><div class="u"><span class="k">▲ Au-dessus des attentes</span>Signe de redressement : forte hausse possible de AI (titre très volatil) et meilleur sentiment sur les logiciels d'IA.</div><div class="d"><span class="k">▼ En dessous des attentes</span>Revenus en recul ou prévision prudente : forte baisse de AI, sentiment négatif sur les logiciels d'IA.</div></div>
+<span class="flag">Earnings Whispers donne le 7 décembre, la société confirme le 2 décembre</span>
+</div></div></div>
+<p class="note">Richtech Robotics (RR) et Twenty One Capital (XXI) sont annoncés le 2 décembre par TradingView, sans moment ni confirmation des sociétés. VinFast (VFS) : Nasdaq indique le 2 décembre avant l'ouverture, TradingView le 30 novembre ; aucune annonce de la société trouvée. Ensuite : DocuSign (DOCU) le 3, Broadcom (AVGO) et Photronics (PLAB) le 9.</p>
+<span class="flag">Dates de RR, XXI et VFS non confirmées</span>
+
+</section>
+<section>
+<h2>Presse économique <span class="n">4</span> <small>depuis lundi 9h</small></h2>
+<div class="list"><div class="ev">
+<div class="t"><span class="h">22:20</span><span class="w">Lun. 30 · Fox Business</span></div>
+<div class="body">
+<div class="top"><span class="name">Wall Street finit novembre en hausse, le Nasdaq gagne 1,45 %</span><span class="tk">NDX</span><span class="tk">NVDA</span><span class="tk">AVGO</span><span class="tk">MU</span></div>
+<span class="sub">Eric Revell · Fox Business · lundi 30 novembre, 16:20 New York</span>
+<p class="txt">S&amp;P 500 +0,65 % à 7 344,73, Nasdaq +1,45 % à 24 479,21, Dow +0,1 % à 50 823,73. Le S&amp;P finit novembre en baisse de 2,5 % après un creux le 20 novembre, 10,1 % sous son plus haut ; il reste ≈ 6 % sous son record (AP).</p>
+<div class="sc"><div class="u"><span class="k">▲ À surveiller</span>Poursuite du rebond de la tech si Marvell et l'ADP ne déçoivent pas.</div><div class="d"><span class="k">▼ À surveiller</span>Rebond encore fragile, avec 10 ans US vers 4,94-4,98 % et une hausse de la Fed attendue la semaine prochaine.</div></div>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">17:48</span><span class="w">Lun. 30 · Agefi-DJ</span></div>
+<div class="body">
+<div class="top"><span class="name">Lagarde : la croissance de la zone euro dépassera les prévisions en 2026</span><span class="tk">EUR</span><span class="tk">CAC 40</span><span class="tk">GLE</span><span class="tk">CA</span></div>
+<span class="sub">ABC Bourse (Agefi-Dow Jones) · lundi 30 novembre, 17:48</span>
+<p class="txt">La BCE prévoyait 0,9 % en septembre ; la Commission table sur 1,2 %. Inflation à 4 % en octobre, 3,9 % attendus pour novembre (publication ce mardi à 11:00). La BCE a déjà relevé ses taux en juin et septembre ; dernière audition de Lagarde au Parlement avant son départ en février 2027.</p>
+<div class="sc"><div class="u"><span class="k">▲ À surveiller</span>Croissance plus forte : soutien aux banques (GLE, CA) via les taux, euro plus ferme.</div><div class="d"><span class="k">▼ À surveiller</span>Croissance + inflation = BCE plus dure : pression sur l'immobilier et les valeurs de croissance européennes.</div></div>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">18:14</span><span class="w">Lun. 30 · Agefi-DJ</span></div>
+<div class="body">
+<div class="top"><span class="name">L'Europe en panne pour la dernière séance de novembre</span><span class="tk">CAC 40</span><span class="tk">SAN</span><span class="tk">ELIS</span></div>
+<span class="sub">ABC Bourse (Agefi-Dow Jones) · lundi 30 novembre, 18:14</span>
+<p class="txt">CAC 40 −0,1 % à 8 150,11, Stoxx 600 stable (−0,4 % en novembre), DAX −0,3 %. DBV Technologies −17,2 % (pas d'examen prioritaire de la FDA), Sanofi +0,3 % (Citi passe à l'achat, objectif 120 €). Inflation allemande à 2,7 % ; euro −0,6 % à 1,0869 $.</p>
+<div class="sc"><div class="u"><span class="k">▲ À surveiller</span>Rattrapage du CAC 40 si la tech américaine et asiatique continue de monter (STMPA, SOI).</div><div class="d"><span class="k">▼ À surveiller</span>Perspective négative de S&amp;P sur la France : banques et valeurs domestiques à la traîne.</div></div>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">06:11</span><span class="w">Mar. 1er · AP</span></div>
+<div class="body">
+<div class="top"><span class="name">L'Asie mitigée, SK Hynix +6,7 % et exportations coréennes record</span><span class="tk">SKHY</span><span class="tk">KRX:005930</span><span class="tk">TSM</span></div>
+<span class="sub">Elaine Lai · Associated Press (via WSLS) · mardi 1er décembre, 00:11 New York</span>
+<p class="txt">Kospi +2,9 % à 5 374,16 (SK Hynix +6,7 %, Samsung +3,2 %), Taïwan +2,3 %, Nikkei +0,6 % (SoftBank +6,8 %), Hang Seng −0,8 %, Shanghai −0,3 %. Exportations coréennes de novembre record à 121,64 Md$. Brent 88,51 $, WTI 82,94 $.</p>
+<div class="sc"><div class="u"><span class="k">▲ À surveiller</span>Mémoire et semi-conducteurs (MU, SNDK, WDC, STMPA) portés par la demande d'IA.</div><div class="d"><span class="k">▼ À surveiller</span>Chine en repli : luxe français (MC, KER, RI) et métaux industriels.</div></div>
+</div></div></div>
+<h3>Crypto · la sélection</h3>
+<div class="list"><div class="ev">
+<div class="t"><span class="h">06:08</span><span class="w">Mar. 1er · The Block</span></div>
+<div class="body">
+<div class="top"><span class="name">ETF bitcoin : pire mois de leur histoire, 6,2 Md$ de retraits en novembre</span><span class="tk">BTC</span><span class="tk">COIN</span><span class="tk">HOOD</span></div>
+<span class="sub">Danny Park · The Block · mardi 1er décembre, 00:08 New York</span>
+<p class="txt">Record battu (4,51 Md$ en juin 2026) ; IBIT de BlackRock représente ≈ 5,24 Md$. Le bitcoin a perdu ≈ 22 % en novembre, de 77 850 $ à 60 400 $. Offre de stablecoins en baisse de plus de 20 Md$ en deux mois ; FedWatch voit une hausse en décembre à 99,6 %.</p>
+<div class="sc"><div class="u"><span class="k">▲ À surveiller</span>Retour des flux entrants : rebond de BTC, COIN, HOOD et des mineurs.</div><div class="d"><span class="k">▼ À surveiller</span>Retraits qui continuent jusqu'à la Fed : bitcoin sous pression, MSTR et mineurs en levier.</div></div>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">14:09</span><span class="w">Lun. 30 · The Block</span></div>
+<div class="body">
+<div class="top"><span class="name">Strategy achète 1 195 BTC, perte latente ≈ 13,5 Md$</span><span class="tk">MSTR</span><span class="tk">BTC</span></div>
+<span class="sub">James Hunt · The Block · lundi 30 novembre, 08:09 New York</span>
+<p class="txt">Achat de 71,5 M$ à 59 842 $ en moyenne ; 852 500 BTC détenus pour un coût moyen de 75 424 $. Financement par ventes d'actions MSTR et réserve de trésorerie, qui a aussi servi à racheter des actions préférentielles STRC pour 227,1 M$. MSTR : 81,62 $ vendredi, −47,2 % depuis janvier.</p>
+<div class="sc"><div class="u"><span class="k">▲ À surveiller</span>Achats continus : soutien symbolique au bitcoin, rebond de MSTR si BTC repasse 62 000 $.</div><div class="d"><span class="k">▼ À surveiller</span>Cours sous le coût moyen : craintes sur le financement, pression sur MSTR.</div></div>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">20:30</span><span class="w">Lun. 30 · The Block</span></div>
+<div class="body">
+<div class="top"><span class="name">Les mineurs bondissent grâce à l'IA malgré un bitcoin sous 60 000 $</span><span class="tk">BTDR</span><span class="tk">BTBT</span><span class="tk">CIFR</span><span class="tk">IREN</span><span class="tk">MARA</span></div>
+<span class="sub">Jason Shubnell · The Block · lundi 30 novembre, 14:30 New York</span>
+<p class="txt">BTDR et BTBT ≈ +14 %, CIFR et IREN +8 à 9 %. Réserves des mineurs au plus bas depuis 2010 (1,77 M BTC) ; bitcoin sous le coût électrique moyen estimé à 62 000 $. MARA a finalisé le rachat de Long Ridge Energy (capacité électrique +300 %).</p>
+<div class="sc"><div class="u"><span class="k">▲ À surveiller</span>Bascule vers l'IA et le calcul intensif : poursuite du rattrapage des mineurs.</div><div class="d"><span class="k">▼ À surveiller</span>Bitcoin sous le coût de production : ventes de réserves par les mineurs, pression sur BTC.</div></div>
+</div></div></div>
+<p class="note">Bitcoin ≈ 58 985 $ lundi à 18:40 (−24 % depuis le 1er novembre) ; ether ≈ 1 641 $ (Agefi-Dow Jones).</p>
+</section>
+<section>
+<h2>Analyses <span class="n">2</span></h2>
+<div class="list"><div class="ev">
+<div class="t"><span class="h">Standard Chartered</span><span class="w">Lun. 30 nov. · 19:59</span></div>
+<div class="body">
+<div class="top"><span class="name">Or ramené à neutre, actions mondiales relevées à surpondérer</span><span class="tk">XAU</span><span class="tk">SPX</span><span class="tk">NEM</span><span class="sub">Fook Hien Yap et Vincent Tan · Standard Chartered · par Ernest Hoffman, Kitco News</span></div>
+<p class="txt">Dollar fort, Fed attendue plus dure et ventes forcées pèsent sur l'or à court terme ; poids de 5 % dans un portefeuille équilibré. Soutien solide vers 3 300 $, reprise confirmée seulement au-dessus de 3 650 $, objectif 4 000 $ à plus long terme.</p>
+<div class="sc"><div class="u"><span class="k">▲ Scénario haussier</span>Actions mondiales en surpondération : rebond de la tech qui continue. Or : cassure durable de 3 650 $, puis 4 000 $ (horizon non précisé).</div><div class="d"><span class="k">▼ Scénario baissier</span>Or sous pression tant que la Fed resserre, vers le support de 3 300 $ ; mineurs d'or (NEM, B) en levier.</div></div>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">Apollo</span><span class="w">Lun. 30 nov.</span></div>
+<div class="body">
+<div class="top"><span class="name">Les taux élevés plus longtemps font baisser la valeur des licornes</span><span class="tk">IPO</span><span class="tk">BX</span><span class="tk">NDX</span><span class="sub">Torsten Slok · Apollo · The Daily Spark</span></div>
+<p class="txt">Au 3e trimestre 2026, 10 des 15 licornes vendues l'ont été sous leur dernière valorisation privée, soit les deux tiers. Taux élevés, croissance plus lente, marché des introductions atone et fonds pressés de rendre du capital : la valorisation de l'ère de l'argent bon marché se corrige.</p>
+<div class="sc"><div class="u"><span class="k">▲ Scénario haussier</span>Pause ou baisse de la Fed en 2027 : réouverture du marché des introductions, soutien au capital-investissement (BX) et aux valeurs de croissance. Horizon : 2027.</div><div class="d"><span class="k">▼ Scénario baissier</span>Hausses de taux en série : nouvelles décotes sur les valorisations de la tech non cotée et cotée, calendrier des introductions qui reste vide.</div></div>
+<span class="flag">Pas de niveau technique</span>
+</div></div></div>
+<p class="note">ING Think : rien de nouveau depuis le 27 novembre. BlackRock : commentaire du 23 novembre déjà présenté. Glassnode : pas d'étude depuis le 25 novembre.</p>
+
+</section>
+<section>
+<h2>Matières premières <span class="n">2</span></h2>
+<div class="list"><div class="ev">
+<div class="t"><span class="h">OR · ARGENT</span><span class="w">Lun. 30 nov. · 23:21</span></div>
+<div class="body">
+<div class="top"><span class="name">L'or et l'argent finissent novembre en baisse malgré Ormuz</span><span class="tk">XAU</span><span class="tk">XAG</span><span class="tk">HL</span><span class="tk">CDE</span><span class="sub">Kitco PM Report · Kitco NewsWire</span></div>
+<p class="txt">Or ≈ 3 625,80 $ (−0,74 %) après un rejet au-dessus de 3 700 $, argent ≈ 42,86 $ (−1,75 %) après un passage au-dessus de 45 $. Dollar au plus haut de l'année, 10 ans US vers 4,98 %, hausse de la Fed à 96,4 %.</p>
+<div class="sc"><div class="u"><span class="k">▲ Scénario haussier</span>Or : 3 630-3 650 $, puis 3 700 $ et 3 705,91 $. Argent : 44,50-45 $, puis 45,09 $ et 47-47,50 $. Horizon : quelques séances.</div><div class="d"><span class="k">▼ Scénario baissier</span>Or : sous 3 607,70 $, vers 3 578,21 $ puis 3 500-3 520 $. Argent : sous 42,58 $, vers 41,83 $ puis 40,50-41 $.</div></div>
+<span class="flag">Article rédigé avec l'aide de l'IA puis relu par Kitco</span>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">OR</span><span class="w">Lun. 30 nov. · 20:55</span></div>
+<div class="body">
+<div class="top"><span class="name">WisdomTree : la juste valeur de l'or reste au-dessus de 4 000 $</span><span class="tk">XAU</span><span class="tk">NEM</span><span class="tk">WPM</span><span class="tk">B</span><span class="sub">Nitesh Shah · WisdomTree · par Neils Christensen, Kitco News</span></div>
+<p class="txt">La baisse vers 3 400 $ (plus bas sur 15 mois) dépasse ce que justifient les fondamentaux : modèle de juste valeur juste au-dessus de 4 000 $, achats des banques centrales (dont la PBoC) en accélération.</p>
+<div class="sc"><div class="u"><span class="k">▲ Scénario haussier</span>Retour vers 4 000 $ et au-delà si l'inflation devient une erreur de politique monétaire ou en cas de crise ; mineurs (NEM, WPM, B) en levier. Horizon : plusieurs mois.</div><div class="d"><span class="k">▼ Scénario baissier</span>Encore « quelques centaines de dollars » de baisse possible à court terme, l'or restant corrélé aux actions et aux appels de marge.</div></div>
+</div></div></div>
+<p class="note">Pétrole et gaz : pas d'analyse ING ni OilPrice publiée depuis lundi 9h retenue ; Brent 88,51 $ et WTI 82,94 $ mardi matin (AP).</p>
+<div class="list"><div class="empty"><b>Cacao :</b> 5 596,26 $/t (5 116,10 €/t), dernier prix ICCO publié, du 27 novembre 2026 — rien à signaler.</div></div>
+</section>
+<div class="sources">
+  <strong>Sources</strong>
+  <span><a href="https://raw.githubusercontent.com/stephanebois161-art/veille-marches/donnees/donnees/calendrier.json">Fichier préparé (30 novembre, 20:20)</a> · <a href="https://www.financecalendar.com/event/us-adp-employment-report-december-2026/">financecalendar.com (ADP)</a> · <a href="https://signalpro.markets/economic-calendar/2026/december">SignalPro</a> · <a href="https://www.snowflake.com/en/news/press-releases/fy27-q3-earnings-date-announcement/">Snowflake</a> · <a href="https://ir.c3.ai/news-releases/news-release-details/c3-ai-announce-financial-results-fiscal-second-quarter-2027">C3 AI</a> · <a href="https://beta.earningswhispers.com/stocks/AI">Earnings Whispers</a> · <a href="https://www.digrin.com/stocks/earnings_calendar/2026-12-02">Digrin</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm">Nvidia (8-K, 23 novembre)</a> · <a href="https://www.euronews.com/2026/11/17/jensen-huang-to-face-house-interviews-on-nvidias-sales-to-china-on-december-1">Euronews</a> · <a href="https://www.renaissancecapital.com/IPO-Center/Calendar">Renaissance Capital</a> · <a href="https://www.foxbusiness.com/markets/stocks-11-30-2026">Fox Business</a> · <a href="https://www.abcbourse.com/marches/christine-lagarde-annonce-une-croissance-plus-forte-que-prevu-dans-la-zone-euro_706852">ABC Bourse (Lagarde)</a> · <a href="https://www.abcbourse.com/marches/l-europe-en-panne-pour-la-derniere-seance-de-novembre_706864">ABC Bourse (Europe)</a> · <a href="https://www.abcbourse.com/marches/le-bitcoin-repasse-sous-les-59000-dollars-apres-une-baisse-de-24-en-novembre_706871">ABC Bourse (bitcoin)</a> · <a href="https://www.wsls.com/business/2026/12/01/asian-shares-trade-mixed-after-technology-stocks-led-gains-on-wall-street/">AP via WSLS</a> · <a href="https://www.theblock.co/news/markets/2026-12-01-spot-bitcoin-etfs-report-worst-month-on-record-november-447656">The Block (ETF)</a> · <a href="https://www.theblock.co/news/business/2026-11-30-michael-saylor-strategy-buys-more-bitcoin-holdings-remain-underwater-447662">The Block (Strategy)</a> · <a href="https://www.theblock.co/news/markets/2026-11-30-mining-ai-stocks-surge-bitcoin-trades-below-60000-448135">The Block (mineurs)</a> · <a href="https://www.apollo.com/wealth/insights-news/insights/daily-spark/Higher-for-longer-weighing-on-unicorn-valuations">Apollo</a> · <a href="https://www.kitco.com/news/article/2026-11-30/gold-faces-near-term-pressure-strong-us-data-and-equity-rebound-fiscal">Kitco (Standard Chartered)</a> · <a href="https://www.kitco.com/news/article/2026-11-30/gold-silver-end-november-lower-despite-hormuz-tensions-technology-led-stock">Kitco PM Report</a> · <a href="https://www.kitco.com/news/article/2026-11-30/golds-fair-value-remains-above-4000-risks-skewed-upside-wisdomtrees-nitesh">Kitco (WisdomTree)</a> · <a href="https://www.icco.org/">ICCO</a></span>
+  <span>Ceci n'est pas un conseil en investissement.</span>
+</div>
+
+</div>
+</main>
+
+</body>
+</html>

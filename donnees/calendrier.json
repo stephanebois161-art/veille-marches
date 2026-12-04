@@ -1,0 +1,326 @@
+{
+ "genere_le_utc": "2026-12-04T14:55:34Z",
+ "genere_le_paris": "2026-12-04 15:55",
+ "prochain_jour_de_bourse": "2026-12-07",
+ "fenetre": {
+  "debut": "2026-12-04",
+  "fin": "2026-12-14"
+ },
+ "lisez_moi": "Heures en heure de Paris. economie = investing.com, États-Unis, importance 3 uniquement (calendrier_tradingview = contrôle). resultats = sociétés suivies uniquement ; « moment » (avant l'ouverture / après la clôture) est fiable, heure_paris est indicative (souvent l'heure d'ouverture ou de clôture) et vide quand rien n'est annoncé. dates_concordantes = false : TradingView et Nasdaq ne donnent pas la même date, à vérifier. erreurs = sources en panne ce jour-là.",
+ "economie": [
+  {
+   "date_paris": "2026-12-04",
+   "heure_paris": null,
+   "heure_new_york": null,
+   "titre": "Average Hourly Earnings (MoM)  (Nov)",
+   "importance": 3,
+   "prevision": "0.3%",
+   "precedent": "0.4%",
+   "source": "investing.com",
+   "recoupe_tradingview": false
+  },
+  {
+   "date_paris": "2026-12-04",
+   "heure_paris": null,
+   "heure_new_york": null,
+   "titre": "Nonfarm Payrolls  (Nov)",
+   "importance": 3,
+   "prevision": "92K",
+   "precedent": "144K",
+   "source": "investing.com",
+   "recoupe_tradingview": false
+  },
+  {
+   "date_paris": "2026-12-04",
+   "heure_paris": null,
+   "heure_new_york": null,
+   "titre": "Unemployment Rate  (Nov)",
+   "importance": 3,
+   "prevision": "4.1%",
+   "precedent": "4.1%",
+   "source": "investing.com",
+   "recoupe_tradingview": false
+  },
+  {
+   "date_paris": "2026-12-08",
+   "heure_paris": "19:00",
+   "heure_new_york": "13:00",
+   "titre": "10-Year Note Auction",
+   "importance": 3,
+   "prevision": null,
+   "precedent": "5.020%",
+   "source": "investing.com",
+   "recoupe_tradingview": false
+  },
+  {
+   "date_paris": "2026-12-09",
+   "heure_paris": "16:00",
+   "heure_new_york": "10:00",
+   "titre": "Existing Home Sales  (Nov)",
+   "importance": 3,
+   "prevision": null,
+   "precedent": "3.75M",
+   "source": "investing.com",
+   "recoupe_tradingview": true
+  },
+  {
+   "date_paris": "2026-12-09",
+   "heure_paris": "16:30",
+   "heure_new_york": "10:30",
+   "titre": "Crude Oil Inventories",
+   "importance": 3,
+   "prevision": null,
+   "precedent": "3.288M",
+   "source": "investing.com",
+   "recoupe_tradingview": false
+  },
+  {
+   "date_paris": "2026-12-09",
+   "heure_paris": "20:00",
+   "heure_new_york": "14:00",
+   "titre": "FOMC Economic Projections",
+   "importance": 3,
+   "prevision": null,
+   "precedent": null,
+   "source": "investing.com",
+   "recoupe_tradingview": true
+  },
+  {
+   "date_paris": "2026-12-09",
+   "heure_paris": "20:00",
+   "heure_new_york": "14:00",
+   "titre": "FOMC Statement",
+   "importance": 3,
+   "prevision": null,
+   "precedent": null,
+   "source": "investing.com",
+   "recoupe_tradingview": true
+  },
+  {
+   "date_paris": "2026-12-09",
+   "heure_paris": "20:00",
+   "heure_new_york": "14:00",
+   "titre": "Fed Interest Rate Decision",
+   "importance": 3,
+   "prevision": "4.25%",
+   "precedent": "4.00%",
+   "source": "investing.com",
+   "recoupe_tradingview": true
+  },
+  {
+   "date_paris": "2026-12-09",
+   "heure_paris": "20:30",
+   "heure_new_york": "14:30",
+   "titre": "FOMC Press Conference",
+   "importance": 3,
+   "prevision": null,
+   "precedent": null,
+   "source": "investing.com",
+   "recoupe_tradingview": false
+  },
+  {
+   "date_paris": "2026-12-10",
+   "heure_paris": "14:30",
+   "heure_new_york": "08:30",
+   "titre": "Core CPI (MoM)  (Nov)",
+   "importance": 3,
+   "prevision": "0.2%",
+   "precedent": "0.3%",
+   "source": "investing.com",
+   "recoupe_tradingview": true
+  },
+  {
+   "date_paris": "2026-12-10",
+   "heure_paris": "14:30",
+   "heure_new_york": "08:30",
+   "titre": "CPI (MoM)  (Nov)",
+   "importance": 3,
+   "prevision": "0.0%",
+   "precedent": "0.4%",
+   "source": "investing.com",
+   "recoupe_tradingview": true
+  },
+  {
+   "date_paris": "2026-12-10",
+   "heure_paris": "14:30",
+   "heure_new_york": "08:30",
+   "titre": "CPI (YoY)  (Nov)",
+   "importance": 3,
+   "prevision": null,
+   "precedent": "3.7%",
+   "source": "investing.com",
+   "recoupe_tradingview": true
+  },
+  {
+   "date_paris": "2026-12-10",
+   "heure_paris": "14:30",
+   "heure_new_york": "08:30",
+   "titre": "Initial Jobless Claims",
+   "importance": 3,
+   "prevision": null,
+   "precedent": "181K",
+   "source": "investing.com",
+   "recoupe_tradingview": true
+  },
+  {
+   "date_paris": "2026-12-10",
+   "heure_paris": "19:00",
+   "heure_new_york": "13:00",
+   "titre": "30-Year Bond Auction",
+   "importance": 3,
+   "prevision": null,
+   "precedent": "5.441%",
+   "source": "investing.com",
+   "recoupe_tradingview": false
+  }
+ ],
+ "calendrier_tradingview": [
+  {
+   "date_paris": "2026-12-04",
+   "heure_paris": "14:30",
+   "titre": "Non Farm Payrolls",
+   "prevision": 90,
+   "precedent": 144,
+   "source": "tradingview"
+  },
+  {
+   "date_paris": "2026-12-04",
+   "heure_paris": "14:30",
+   "titre": "Unemployment Rate",
+   "prevision": 4.1,
+   "precedent": 4.1,
+   "source": "tradingview"
+  },
+  {
+   "date_paris": "2026-12-04",
+   "heure_paris": "16:00",
+   "titre": "Michigan Consumer Sentiment Prel",
+   "prevision": 53,
+   "precedent": 51,
+   "source": "tradingview"
+  },
+  {
+   "date_paris": "2026-12-09",
+   "heure_paris": "16:00",
+   "titre": "Existing Home Sales",
+   "prevision": 3.67,
+   "precedent": 3.75,
+   "source": "tradingview"
+  },
+  {
+   "date_paris": "2026-12-09",
+   "heure_paris": "20:00",
+   "titre": "Interest Rate",
+   "prevision": 4.25,
+   "precedent": null,
+   "source": "tradingview"
+  },
+  {
+   "date_paris": "2026-12-10",
+   "heure_paris": "14:30",
+   "titre": "Core Inflation Rate MoM",
+   "prevision": 0.2,
+   "precedent": 0.3,
+   "source": "tradingview"
+  },
+  {
+   "date_paris": "2026-12-10",
+   "heure_paris": "14:30",
+   "titre": "Core Inflation Rate YoY",
+   "prevision": 2.9,
+   "precedent": 2.6,
+   "source": "tradingview"
+  },
+  {
+   "date_paris": "2026-12-10",
+   "heure_paris": "14:30",
+   "titre": "Inflation Rate MoM",
+   "prevision": -0.1,
+   "precedent": 0.4,
+   "source": "tradingview"
+  },
+  {
+   "date_paris": "2026-12-10",
+   "heure_paris": "14:30",
+   "titre": "Inflation Rate YoY",
+   "prevision": 3.7,
+   "precedent": 3.7,
+   "source": "tradingview"
+  }
+ ],
+ "resultats": [
+  {
+   "groupe": "US",
+   "symbole": "NASDAQ:PLAB",
+   "ticker": "PLAB",
+   "societe": "Photronics, Inc.",
+   "date_paris": "2026-12-09",
+   "heure_paris": "13:00",
+   "moment": "avant l'ouverture",
+   "bpa_prevu": 0.4767,
+   "ca_prevu": 216949000,
+   "source": "tradingview",
+   "nasdaq": {
+    "date": "2026-12-09",
+    "moment": "avant l'ouverture",
+    "bpa_prevu": "$0.47"
+   },
+   "dates_concordantes": true
+  },
+  {
+   "groupe": "US",
+   "symbole": "NASDAQ:AVGO",
+   "ticker": "AVGO",
+   "societe": "Broadcom Inc.",
+   "date_paris": "2026-12-09",
+   "heure_paris": "22:15",
+   "moment": "après la clôture",
+   "bpa_prevu": 3.8281,
+   "ca_prevu": 34882840202,
+   "source": "tradingview",
+   "nasdaq": {
+    "date": "2026-12-09",
+    "moment": "après la clôture",
+    "bpa_prevu": "$3.45"
+   },
+   "dates_concordantes": true
+  },
+  {
+   "groupe": "US",
+   "symbole": "NYSE:GME",
+   "ticker": "GME",
+   "societe": "GameStop Corp. Class A",
+   "date_paris": "2026-12-09",
+   "heure_paris": null,
+   "moment": null,
+   "bpa_prevu": 0.295,
+   "ca_prevu": 771616667,
+   "source": "tradingview",
+   "nasdaq": {
+    "date": "2026-12-08",
+    "moment": null,
+    "bpa_prevu": "$0.20"
+   },
+   "dates_concordantes": false
+  },
+  {
+   "groupe": "US",
+   "symbole": "NYSE:ORCL",
+   "ticker": "ORCL",
+   "societe": "Oracle Corporation",
+   "date_paris": "2026-12-14",
+   "heure_paris": null,
+   "moment": "après la clôture",
+   "bpa_prevu": 1.8894,
+   "ca_prevu": 21325495782,
+   "source": "tradingview + nasdaq",
+   "nasdaq": {
+    "date": "2026-12-14",
+    "moment": "après la clôture",
+    "bpa_prevu": "$1.56"
+   },
+   "dates_concordantes": true
+  }
+ ],
+ "erreurs": []
+}

@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Veille des marchés</title>
+<meta name="description" content="Programme du prochain jour de bourse : annonces économiques, événements, introductions en bourse et résultats d'entreprises, heures de Paris.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout : bandeau « tableau des départs » en tête, puis feuille de séance — heure en bloc à gauche, scénarios côte à côte */
+:root{
+  color-scheme:light;
+  --bg:#eef1f5; --surface:#ffffff; --ink:#121a26; --muted:#5b6677; --line:#dbe1e8;
+  --board:#0d1b2e; --board-ink:#f2f5f9; --board-muted:#8fa3bd;
+  --accent:#1e63d6; --hot:#f2a516;
+  --up:#0f8a54; --up-bg:#e7f6ee; --down:#cc3b2b; --down-bg:#fcebe8;
+  --warn:#9a6200; --warn-bg:#fff3d6;
+  --display:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}
+img{max-width:100%}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.in{max-width:900px;margin:0 auto}
+
+/* Bandeau */
+.board{background:var(--board);color:var(--board-ink)}
+.board .in{padding-block:30px 26px;display:flex;flex-direction:column;gap:18px}
+.eyebrow{font:700 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--hot);display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 4px rgba(242,165,22,.25)}
+h1{font:800 clamp(38px,8vw,64px)/.95 var(--display);margin:0;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
+h1 span{color:var(--board-muted);font-weight:600}
+.meta{font-size:13px;color:var(--board-muted);max-width:75ch}
+.meta b{color:var(--board-ink);font-weight:600}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.key{border:1px solid rgba(143,163,189,.35);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.key .h{font:700 26px/1 var(--mono);color:var(--hot);font-variant-numeric:tabular-nums}
+.key .l{font-size:13.5px;line-height:1.35;color:var(--board-ink)}
+
+/* Corps */
+main .in{padding-block:28px 56px;display:flex;flex-direction:column;gap:34px}
+.summary{font-size:16.5px;line-height:1.6;max-width:72ch;margin:0;border-left:4px solid var(--hot);padding:2px 0 2px 16px}
+section{display:flex;flex-direction:column;gap:12px}
+h2{font:800 26px/1.1 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h2 .n{font:700 13px/1 var(--mono);background:var(--ink);color:var(--surface);border-radius:999px;padding:5px 10px}
+h2 small{font:500 13px var(--body);text-transform:none;color:var(--muted);letter-spacing:0}
+.list{display:flex;flex-direction:column;gap:10px}
+.ev{background:var(--surface);border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:104px minmax(0,1fr);overflow:hidden}
+.ev.major{border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.t{background:#f6f8fb;border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:6px}
+.t .h{font:700 20px/1 var(--mono);font-variant-numeric:tabular-nums}
+.major .t{background:var(--ink);color:var(--surface);border-right-color:var(--ink)}
+.major .t .w{color:#c9d3e0}
+.t .w{font:600 11px/1.3 var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.body{padding:14px 16px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+.name{font:700 17px/1.3 var(--body)}
+.tk{font:700 12px/1 var(--mono);background:#e8eef8;color:var(--accent);border-radius:4px;padding:4px 6px}
+.sub{font-size:13px;color:var(--muted)}
+.nums{display:flex;flex-wrap:wrap;gap:8px}
+.num{font-size:12.5px;color:var(--muted);background:#f3f5f8;border-radius:6px;padding:5px 9px}
+.num b{color:var(--ink);font:700 13px var(--mono);font-variant-numeric:tabular-nums;margin-left:4px}
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sc div{border-radius:6px;padding:8px 10px;font-size:13.5px;line-height:1.45}
+.sc .u{background:var(--up-bg)} .sc .d{background:var(--down-bg)}
+.sc .k{display:block;font:700 11.5px/1.2 var(--body);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.sc .u .k{color:var(--up)} .sc .d .k{color:var(--down)}
+.flag{align-self:flex-start;font-size:12px;font-weight:600;color:var(--warn);background:var(--warn-bg);border-radius:4px;padding:3px 8px}
+.note{font-size:13.5px;color:var(--muted);margin:0;max-width:75ch}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:16px;color:var(--muted)}
+.empty b{color:var(--ink)}
+.sources{font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:16px}
+.sources a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:560px){
+  .ev{grid-template-columns:1fr}
+  .t{flex-direction:row;align-items:baseline;gap:10px;border-right:0;border-bottom:1px solid var(--line);padding:10px 14px}
+  .sc{grid-template-columns:1fr}
+}
+</style>
+<style id="styles-page">
+/* Layout : bandeau « tableau des départs » en tête, puis feuille de séance — heure en bloc à gauche, scénarios côte à côte */
+:root{
+  color-scheme:light;
+  --bg:#eef1f5; --surface:#ffffff; --ink:#121a26; --muted:#5b6677; --line:#dbe1e8;
+  --board:#0d1b2e; --board-ink:#f2f5f9; --board-muted:#8fa3bd;
+  --accent:#1e63d6; --hot:#f2a516;
+  --up:#0f8a54; --up-bg:#e7f6ee; --down:#cc3b2b; --down-bg:#fcebe8;
+  --warn:#9a6200; --warn-bg:#fff3d6;
+  --display:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+:root[data-theme="dark"]{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.in{max-width:900px;margin:0 auto}
+
+/* Bandeau */
+.board{background:var(--board);color:var(--board-ink)}
+.board .in{padding-block:30px 26px;display:flex;flex-direction:column;gap:18px}
+.eyebrow{font:700 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--hot);display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 4px rgba(242,165,22,.25)}
+h1{font:800 clamp(38px,8vw,64px)/.95 var(--display);margin:0;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
+h1 span{color:var(--board-muted);font-weight:600}
+.meta{font-size:13px;color:var(--board-muted);max-width:75ch}
+.meta b{color:var(--board-ink);font-weight:600}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.key{border:1px solid rgba(143,163,189,.35);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.key .h{font:700 26px/1 var(--mono);color:var(--hot);font-variant-numeric:tabular-nums}
+.key .l{font-size:13.5px;line-height:1.35;color:var(--board-ink)}
+
+/* Corps */
+main .in{padding-block:28px 56px;display:flex;flex-direction:column;gap:34px}
+.summary{font-size:16.5px;line-height:1.6;max-width:72ch;margin:0;border-left:4px solid var(--hot);padding:2px 0 2px 16px}
+section{display:flex;flex-direction:column;gap:12px}
+h2{font:800 26px/1.1 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h2 .n{font:700 13px/1 var(--mono);background:var(--ink);color:var(--surface);border-radius:999px;padding:5px 10px}
+h2 small{font:500 13px var(--body);text-transform:none;color:var(--muted);letter-spacing:0}
+h3{font:800 19px/1.1 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:8px 0 0;color:var(--ink)}
+.list{display:flex;flex-direction:column;gap:10px}
+.ev{background:var(--surface);border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:104px minmax(0,1fr);overflow:hidden}
+.ev.major{border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.t{background:#f6f8fb;border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:6px}
+.t .h{font:700 20px/1 var(--mono);font-variant-numeric:tabular-nums}
+.major .t{background:var(--ink);color:var(--surface);border-right-color:var(--ink)}
+.major .t .w{color:#c9d3e0}
+.t .w{font:600 11px/1.3 var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.body{padding:14px 16px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+.name{font:700 17px/1.3 var(--body)}
+.tk{font:700 12px/1 var(--mono);background:#e8eef8;color:var(--accent);border-radius:4px;padding:4px 6px}
+.sub{font-size:13px;color:var(--muted)}
+.txt{font-size:14px;line-height:1.5;margin:0}
+.nums{display:flex;flex-wrap:wrap;gap:8px}
+.num{font-size:12.5px;color:var(--muted);background:#f3f5f8;border-radius:6px;padding:5px 9px}
+.num b{color:var(--ink);font:700 13px var(--mono);font-variant-numeric:tabular-nums;margin-left:4px}
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sc div{border-radius:6px;padding:8px 10px;font-size:13.5px;line-height:1.45}
+.sc .u{background:var(--up-bg)} .sc .d{background:var(--down-bg)}
+.sc .k{display:block;font:700 11.5px/1.2 var(--body);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.sc .u .k{color:var(--up)} .sc .d .k{color:var(--down)}
+.flag{align-self:flex-start;font-size:12px;font-weight:600;color:var(--warn);background:var(--warn-bg);border-radius:4px;padding:3px 8px}
+.note{font-size:13.5px;color:var(--muted);margin:0;max-width:75ch}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:16px;color:var(--muted)}
+.empty b{color:var(--ink)}
+.sources{font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:16px}
+.sources a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:560px){
+  .ev{grid-template-columns:1fr}
+  .t{flex-direction:row;align-items:baseline;gap:10px;border-right:0;border-bottom:1px solid var(--line);padding:10px 14px}
+  .sc{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="board gut">
+<div class="in">
+  <div class="eyebrow">Programme du prochain jour de bourse</div>
+  <h1>Lundi 14 décembre <span>2026</span></h1>
+  <div class="keys"><div class="key"><span class="h">00:50</span><span class="l">Lundi · enquête Tankan de la Banque du Japon, avant la décision de la BoJ vendredi 18</span></div><div class="key"><span class="h">LUNDI</span><span class="l">Sommet du G20 à Doral (Floride) : rencontre Trump–Xi jugée très probable (Impact fort)</span></div><div class="key"><span class="h">22:05</span><span class="l">Lundi · Oracle publie après la clôture, test des doutes sur le financement de l&#x27;IA (Impact fort)</span></div></div>
+  <div class="meta">Mis à jour le <b>vendredi 11 décembre vers 9h</b> · Heures de Paris · États-Unis et Europe sont tous deux à l'heure d'hiver : <b>décalage habituel de 6 heures</b>. <b>Contexte :</b> jeudi, S&amp;P 500 −2,9 % à 7 046,57, Dow −3,1 % (−1 587 points) à 49 148,59, Nasdaq −3,0 % ; CAC 40 −1,37 % à 8 260,81. 10 ans US ≈ 4,93 %, euro ≈ 1,077 $, Brent ≈ 88,3 $ ; or ≈ 3 670-3 715 $, bitcoin sous 47 000 $. Vendredi matin : Nikkei −3 %, Kospi −4,3 %, Taïwan −5,1 % (AP, Saxo).</div>
+</div>
+</header>
+<main class="gut">
+<div class="in">
+
+<p class="summary"><strong>Lundi 14 décembre, aucune annonce américaine d'importance 3.</strong> La séance se jouera sur deux rendez-vous <strong>Impact fort</strong> : le <strong>sommet du G20 à Doral</strong>, où une rencontre Trump–Xi est attendue après la prolongation de la trêve commerciale (semi-conducteurs, soja, terres rares), et les <strong>résultats d'Oracle après la clôture (vers 22:05)</strong>, premier grand test après la chute de près de 3 % de Wall Street jeudi sur l'inflation, la Fed et la pause du chantier Nscale pour Anthropic. Week-end : le Sénat doit voter vendredi la rallonge budgétaire pour éviter une fermeture de l'État fédéral samedi à 06:00.</p>
+<section>
+<h2>Annonces économiques <span class="n">0</span> <small>États-Unis · importance 3</small></h2>
+<div class="list"><div class="empty"><b>Rien de prévu</b> lundi 14 décembre : aucun indicateur américain d'importance 3 au calendrier investing.com (fichier préparé, jeudi 10 décembre, 23:52).</div></div>
+<p class="note">Ensuite : prix à la production (PPI) de novembre mardi 15 à 14:30 (précédent 0,3 % ; prévision non publiée sur investing.com, −0,1 % selon TradingView) ; mercredi 16 : ventes au détail à 14:30, PMI S&amp;P Global à 15:45, stocks de pétrole à 16:30.</p>
+</section>
+<section>
+<h2>Autres événements <span class="n">3</span> <small>y compris le week-end, qui pèsera sur l&#x27;ouverture</small></h2>
+<div class="list"><div class="ev">
+<div class="t"><span class="h">06:00</span><span class="w">Samedi · minuit à New York</span></div>
+<div class="body">
+<div class="top"><span class="name">Fin du financement de l&#x27;État fédéral : vote du Sénat vendredi sur la rallonge de la Chambre</span><span class="tk">SPX</span><span class="tk">DXY</span><span class="tk">XAU</span><span class="sub">Al Jazeera · iux24 · Saxo</span></div>
+<div class="nums"><span class="num">Chambre<b>344 voix contre 74</b></span><span class="num">Financement jusqu'au<b>19 mars</b></span></div>
+<p class="txt">John Thune a programmé vendredi le vote sur le texte adopté par la Chambre ; Chuck Schumer le soutient selon plusieurs médias. Les démocrates avaient bloqué mercredi un vote de procédure, et le paquet élargi du Sénat a échoué. Toute modification renverrait le texte à la Chambre.</p>
+<div class="sc"><div class="u"><span class="k">▲ Texte adopté vendredi</span>Risque écarté avant le week-end : ouverture de lundi sans prime de risque budgétaire, pas de demande refuge sur l'or ou les Treasuries.</div><div class="d"><span class="k">▼ Pas d'accord</span>Fermeture partielle dès samedi : incertitude à l'ouverture de lundi, données publiques retardées, demande refuge (or, Treasuries).</div></div>
+<span class="flag">Issue du vote inconnue à l'heure de publication ; sources divergentes sur l'état des discussions (Saxo évoque un blocage démocrate)</span>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">00:50</span><span class="w">Lundi · 08:50 Tokyo</span></div>
+<div class="body">
+<div class="top"><span class="name">Japon : enquête Tankan de la Banque du Japon (décembre)</span><span class="tk">USDJPY</span><span class="tk">NKY</span><span class="tk">KRX:005930</span><span class="sub">exchanges.com · ING · Saxo</span></div>
+<div class="nums"><span class="num">Décision BoJ<b>vendredi 18 décembre</b></span><span class="num">USD/JPY<b>≈ 161,6</b></span></div>
+<p class="txt">Baromètre trimestriel du moral des grandes entreprises japonaises, dernier indice majeur avant la réunion de la BoJ, où ING s'attend à une hausse de taux. Le yen reste proche de ses plus bas ; options USD/JPY de strike 161,70 à échéance lundi (Saxo).</p>
+<div class="sc"><div class="u"><span class="k">▲ Au-dessus des attentes</span>Confiance qui tient : hausse de la BoJ confortée, yen en hausse, pression sur le carry trade et possible volatilité sur le Nasdaq et le bitcoin.</div><div class="d"><span class="k">▼ En dessous</span>Moral dégradé après la chute des marchés : doute sur la hausse de la BoJ, yen plus faible, risque d'intervention japonaise.</div></div>
+<span class="flag">Prévision non trouvée sur une source fiable</span>
+</div></div>
+<div class="ev major">
+<div class="t"><span class="h">LUNDI</span><span class="w">Journée · Doral (Floride)</span></div>
+<div class="body">
+<div class="top"><span class="name">Impact fort · Sommet du G20 à Doral : rencontre Trump–Xi attendue, trêve commerciale prolongée</span><span class="tk">NVDA</span><span class="tk">AMD</span><span class="tk">AVGO</span><span class="tk">QCOM</span><span class="tk">TSM</span><span class="tk">ASML</span><span class="tk">STMPA</span><span class="tk">BABA</span><span class="sub">AP · Chicago Council on Global Affairs · Saxo</span></div>
+<div class="nums"><span class="num">Trêve actuelle<b>expire le 10 janvier</b></span><span class="num">Rencontre Trump–Xi<b>4e de l'année</b></span></div>
+<p class="txt">Jeudi, Donald Trump a annoncé que les États-Unis et la Chine prolongeraient la trêve commerciale avant de rencontrer Xi Jinping en marge du G20, et que la Chine achèterait « beaucoup plus de soja ». Selon le Chicago Council, de possibles nouveaux droits de douane américains sur les « surcapacités structurelles » et les suites du dossier Nvidia (puces passées en Chine) devraient dominer les échanges.</p>
+<p class="txt"><b>Concerné :</b> semi-conducteurs (NVDA, AMD, AVGO, QCOM, TSM, ASML, STMPA, SOI), valeurs chinoises (BABA, HKEX:1810), soja et produits agricoles, terres rares, CAC 40 via le luxe (MC, KER). Mécanisme : droits de douane et contrôles à l'exportation des puces.</p>
+<div class="sc"><div class="u"><span class="k">▲ Scénario haussier</span>Trêve prolongée et précisée, assouplissement sur les puces ou achats agricoles chiffrés : rebond des semi-conducteurs et des valeurs chinoises, soutien au luxe européen.</div><div class="d"><span class="k">▼ Scénario baissier</span>Annonce de nouveaux droits de douane sur les surcapacités ou durcissement des exportations de puces : nouvelle pression sur NVDA et la chaîne IA, yuan et matières premières industrielles en baisse.</div></div>
+<span class="flag">Rencontre jugée « très probable » mais date et heure non confirmées ; durée de la prolongation de la trêve non précisée</span>
+</div></div></div>
+<p class="note">Plus tard dans la semaine : BCE et Banque d'Angleterre jeudi 17, Banque du Japon et inflation japonaise vendredi 18 ; vendredi 18 est aussi une échéance trimestrielle des options et contrats à terme (« quatre sorcières »).</p>
+</section>
+<section>
+<h2>Introductions en bourse <span class="n">0</span></h2>
+<div class="list"><div class="empty"><b>Rien de prévu</b> lundi 14 décembre : aucune introduction de plus d'un milliard de dollars ni liée à l'IA, la crypto ou les semi-conducteurs trouvée au calendrier.</div></div>
+<p class="note">Nscale (NSCL) et DayOne Data Centers (DODC) ont reporté leur introduction à 2027 (Renaissance Capital). Le point hebdomadaire de Renaissance Capital pour la semaine du 14 n'était pas encore publié : calendrier à confirmer.</p>
+</section>
+<section>
+<h2>Résultats d&#x27;entreprises <span class="n">1</span></h2>
+<div class="list"><div class="ev major">
+<div class="t"><span class="h">22:05</span><span class="w">Lundi · après la clôture</span></div>
+<div class="body">
+<div class="top"><span class="name">Impact fort · Oracle : résultats du 2e trimestre de l&#x27;exercice 2027</span><span class="tk">ORCL</span><span class="sub">Oracle (date), fichier préparé (TradingView, Nasdaq), ifyouspent</span></div>
+<div class="nums"><span class="num">BPA prévu<b>1,89 $ (TradingView) · 1,56 $ (Nasdaq)</b></span><span class="num">CA prévu<b>≈ 21,3 Md$</b></span><span class="num">Fourchette Oracle (BPA ajusté)<b>1,85-1,93 $</b></span></div>
+<p class="txt">Publication confirmée lundi après la clôture, conférence à 23:00 (16:00 heure de Chicago) ; heure de publication indicative. À surveiller : carnet de commandes (RPO de 664 Md$ fin août), investissements de 90-95 Md$ sur l'exercice, flux de trésorerie (−5 Md$ au 1er trimestre) et dette (≈ 125 Md$).</p>
+<p class="txt"><b>Concerné :</b> Oracle (ORCL), cloud et infrastructure IA (NVDA, AMD, AVGO, MU, DELL, SMCI, CRWV, NBIS), Nasdaq. Mécanisme : la pause du chantier Nscale pour Anthropic a ravivé les doutes sur le financement des centres de données ; Oracle, très endetté, en est le baromètre.</p>
+<div class="sc"><div class="u"><span class="k">▲ Au-dessus des attentes</span>RPO et revenus cloud solides, financement rassurant : rebond d'ORCL et de la chaîne IA mardi.</div><div class="d"><span class="k">▼ En dessous</span>Flux de trésorerie plus négatif ou investissements revus en hausse sans financement clair : nouvelle vague de ventes sur ORCL et les valeurs IA.</div></div>
+<span class="flag">Deux consensus de BPA différents (1,89 $ ajusté selon TradingView, 1,56 $ selon Nasdaq)</span>
+</div></div></div>
+<p class="note">Aucune autre société de la liste ne publie lundi. Ensuite : Micron (MU) et Nike (NKE) jeudi 17 après la clôture, BlackBerry (TSX:BB) jeudi 17.</p>
+</section>
+<section>
+<h2>Presse économique <span class="n">7</span> <small>depuis jeudi 10 décembre 9h</small></h2>
+<div class="list"><div class="ev">
+<div class="t"><span class="h">18:12</span><span class="w">Jeu. 10 · BFM Bourse</span></div>
+<div class="body">
+<div class="top"><span class="name">Le CAC 40 recule de 1,37 %, plombé par Wall Street et les craintes sur l&#x27;IA</span><span class="tk">CAC 40</span><span class="tk">UBI</span><span class="tk">TF1</span><span class="sub">BFM Bourse, jeudi 10 décembre, 18:12</span></div>
+<p class="txt">CAC 40 à 8 260,81 points, sous les 8 300. Inflation américaine à 3,7 %, deux hausses de la Fed prévues en 2027, pause du chantier Nscale. Ubisoft +16,6 % (nouvel investissement de Tencent), Nexans +5,1 % après sa chute, TF1 +2,8 % après l'annonce de négociations exclusives avec M6.</p>
+<div class="sc"><div class="u"><span class="k">▲ À surveiller</span>Ubisoft (UBI) porté par Tencent ; rebond possible du CAC si Oracle et le G20 rassurent.</div><div class="d"><span class="k">▼ À surveiller</span>Ouverture de vendredi attendue en baisse après Wall Street et l'Asie ; semi-conducteurs (STMPA, SOI) et luxe exposés.</div></div>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">23:16</span><span class="w">Jeu. 10 · Motley Fool</span></div>
+<div class="body">
+<div class="top"><span class="name">Wall Street chute de près de 3 % : inflation tenace, Fed et doutes sur l&#x27;IA</span><span class="tk">NVDA</span><span class="tk">SPX</span><span class="tk">NDX</span><span class="tk">COIN</span><span class="sub">Robert Izquierdo · Motley Fool, jeudi 10 décembre, 17:16 New York ; Saxo, AP</span></div>
+<p class="txt">S&amp;P 500 −2,9 % à 7 046,57 (9,9 % sous son record), Nasdaq −3,0 %, Dow −1 587 points. Inflation à 3,7 % sur un an, sous-jacente 2,9 %. Nscale, soutenu par Nvidia, met en pause le campus construit pour Anthropic en attendant un financement (1er trimestre 2027) : NVDA −5,5 %, Caterpillar −7,8 %, Ciena −11,6 %.</p>
+<div class="sc"><div class="u"><span class="k">▲ À surveiller</span>Broadcom (+2 %) et Costco (au-dessus des attentes après la clôture) résistent : rachats sélectifs si Oracle rassure lundi.</div><div class="d"><span class="k">▼ À surveiller</span>Correction proche de 10 % : risque de prolongation sur NVDA, la chaîne IA, les banques et les valeurs crypto (COIN).</div></div>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">05:41</span><span class="w">Ven. 11 · AP</span></div>
+<div class="body">
+<div class="top"><span class="name">L&#x27;Asie s&#x27;effondre dans le sillage de Wall Street</span><span class="tk">KRX:005930</span><span class="tk">SKHY</span><span class="tk">TSM</span><span class="tk">NKY</span><span class="sub">Elaine Kurtenbach · Associated Press, jeudi 10 décembre, 23:41 New York ; Saxo</span></div>
+<p class="txt">Nikkei −3 %, Kospi −4,3 %, Taïwan −5,1 %, Hang Seng −1,2 %. Samsung ≈ −4 %, SK Hynix plus de −5 % (Saxo). Brent −2,1 % à 88,33 $, euro à 1,0771 $, bitcoin −1,6 % sous 47 000 $.</p>
+<div class="sc"><div class="u"><span class="k">▲ À surveiller</span>Mémoires (SKHY, MU) très survendues : rebond rapide en cas de nouvelle rassurante sur la Chine au G20.</div><div class="d"><span class="k">▼ À surveiller</span>Ouverture européenne de vendredi en baisse ; pétrole sous pression avec la crainte d'un ralentissement.</div></div>
+</div></div></div>
+<h3>Crypto · la sélection</h3>
+<div class="list"><div class="ev">
+<div class="t"><span class="h">16:01</span><span class="w">Jeu. 10 · The Block</span></div>
+<div class="body">
+<div class="top"><span class="name">Bitwise voit une voie vers de nouveaux records ; les paris sur un krach à Noël reculent</span><span class="tk">BTC</span><span class="tk">MSTR</span><span class="tk">COIN</span><span class="sub">James Hunt · The Block, jeudi 10 décembre, 10:01 New York</span></div>
+<p class="txt">Pour Matt Hougan (Bitwise), la crypto pourrait atteindre de nouveaux records si les grandes chaînes achèvent leurs mises à niveau post-quantiques en 6 à 12 mois. Options (Derive) : probabilité d'un bitcoin sous 40 000 $ à Noël tombée de 46 % à 8-14 %, au-dessus de 60 000 $ ≈ 7 % ; volatilité implicite de 106 % à 67 %.</p>
+<div class="sc"><div class="u"><span class="k">▲ À surveiller</span>Retour au-dessus de 61 500 $ (plus haut de la semaine passée, LMAX) : signal de reprise pour MSTR, COIN et les mineurs.</div><div class="d"><span class="k">▼ À surveiller</span>RSI hebdomadaire ≈ 26, indice de peur à 6 : LMAX anticipe des mois d'accumulation avant une reprise au second semestre 2027.</div></div>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">18:28</span><span class="w">Jeu. 10 · The Block</span></div>
+<div class="body">
+<div class="top"><span class="name">Maxine Waters reprend la tête démocrate de la commission des services financiers</span><span class="tk">COIN</span><span class="tk">HOOD</span><span class="tk">CRCL</span><span class="sub">Sarah Wynn · The Block, jeudi 10 décembre, 12:28 New York</span></div>
+<p class="txt">Élue 153 voix contre 107 face à Sean Casten ; tous deux sceptiques envers la crypto. Elizabeth Warren devrait diriger la commission bancaire du Sénat. Les grandes lois crypto (Clarity Act) devraient passer au second plan en 2027, au profit d'un contrôle des intérêts crypto de Donald Trump.</p>
+<div class="sc"><div class="u"><span class="k">▲ À surveiller</span>Effet surtout à long terme : statu quo réglementaire déjà en grande partie intégré dans les cours.</div><div class="d"><span class="k">▼ À surveiller</span>Report de la loi sur la structure du marché : frein pour COIN, HOOD et Circle (CRCL).</div></div>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">19:57</span><span class="w">Jeu. 10 · The Block</span></div>
+<div class="body">
+<div class="top"><span class="name">Liquidations de positions longues sur le bitcoin : près de 10 Md$ au 4e trimestre</span><span class="tk">BTC</span><span class="tk">MARA</span><span class="tk">RIOT</span><span class="sub">Yogita Khatri · The Block, jeudi 10 décembre, 13:57 New York</span></div>
+<p class="txt">9,97 Md$ de liquidations longues ce trimestre, deuxième record après le 4e trimestre 2025 (12,66 Md$), dont 3,46 Md$ sur les dix premiers jours de décembre. Bitcoin ≈ 47 500 $, plus bas de 40 800 $ samedi ; les positions ouvertes ont regrimpé de 9 % après le krach (Glassnode).</p>
+<div class="sc"><div class="u"><span class="k">▲ À surveiller</span>Purge du levier déjà importante : rebond plus sain si les flux reviennent.</div><div class="d"><span class="k">▼ À surveiller</span>Levier qui se reconstitue : risque de nouvelle cascade de liquidations vers 41 000 $.</div></div>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">07:00</span><span class="w">Ven. 11 · The Block</span></div>
+<div class="body">
+<div class="top"><span class="name">Washington : le staking de Coinbase n&#x27;est pas un titre financier</span><span class="tk">COIN</span><span class="sub">Timmy Shen · The Block, vendredi 11 décembre, 01:00 New York</span></div>
+<p class="txt">Un juge administratif donne raison à Coinbase au terme de 3,5 ans de procédure : l'État de Washington voit rejetées sa demande de cessation et son amende de 4 M$. Le Kentucky, le Vermont et la Caroline du Sud avaient déjà abandonné ou réglé leurs poursuites.</p>
+<div class="sc"><div class="u"><span class="k">▲ À surveiller</span>Dernier front juridique sur le staking qui se ferme : soutien aux revenus de COIN.</div><div class="d"><span class="k">▼ À surveiller</span>Nouvelle peu susceptible de contrer à elle seule la baisse du marché crypto ; COIN reste corrélé au bitcoin.</div></div>
+</div></div></div>
+</section>
+<section>
+<h2>Analyses <span class="n">2</span></h2>
+<div class="list"><div class="ev">
+<div class="t"><span class="h">APOLLO</span><span class="w">Jeu. 10 déc.</span></div>
+<div class="body">
+<div class="top"><span class="name">« La Fed relève-t-elle ses taux à cause d&#x27;un biais de mesure ? »</span><span class="tk">UST10Y</span><span class="tk">NDX</span><span class="tk">XAU</span><span class="sub">Torsten Slok · Apollo, The Daily Spark</span></div>
+<p class="txt">L'inflation sous-jacente PCE, l'indicateur préféré de la Fed, dépasse d'environ 50 pb l'inflation sous-jacente CPI : un écart qui justifie en grande partie les hausses. S'il tient à la méthode de calcul, la Fed resserre sur un chiffre qui surestime l'inflation.</p>
+<div class="sc"><div class="u"><span class="k">▲ Scénario haussier</span>L'écart se résorbe : la Fed renonce aux hausses de 2027, détente des taux longs, soutien au Nasdaq, à l'or et au bitcoin. Horizon : premier semestre 2027.</div><div class="d"><span class="k">▼ Scénario baissier</span>La Fed s'en tient à la PCE : nouvelles hausses, dollar fort, pression sur les valeurs de croissance. Pas de niveaux techniques.</div></div>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">ING</span><span class="w">Jeu. 10 déc.</span></div>
+<div class="body">
+<div class="top"><span class="name">La chute de l&#x27;énergie compense une inflation sous-jacente tenace</span><span class="tk">DXY</span><span class="tk">UST2Y</span><span class="tk">XAU</span><span class="sub">James Knightley · ING Think</span></div>
+<p class="txt">CPI −0,1 % sur un mois, mais sous-jacent à 0,245 % non arrondi : cinq mois d'affilée au-dessus des 0,17 % compatibles avec 2 %. Knightley approuve une hausse en janvier, ne voit pas de signal accommodant avant le 2e trimestre 2027, mais pense que les ≈ 60 pb de hausses intégrés par le marché pour 2027 ne se matérialiseront pas.</p>
+<div class="sc"><div class="u"><span class="k">▲ Scénario haussier</span>Inflation sous les projections de la Fed en 2027 : baisse des taux courts, dollar plus faible, soutien aux actions et à l'or.</div><div class="d"><span class="k">▼ Scénario baissier</span>D'ici janvier, sous-jacent toujours au-dessus de 0,2 % : hausse confirmée, taux à 2 ans en hausse, pression sur le Nasdaq et le bitcoin.</div></div>
+</div></div></div>
+<p class="note">BlackRock : pas de nouveau commentaire depuis celui du 7 décembre (déjà présenté) ; Glassnode : rien de nouveau trouvé.</p>
+</section>
+<section>
+<h2>Matières premières <span class="n">2</span></h2>
+<div class="list"><div class="ev">
+<div class="t"><span class="h">OR</span><span class="w">Jeu. 10 déc. · 20:30</span></div>
+<div class="body">
+<div class="top"><span class="name">L&#x27;or résiste malgré une Fed focalisée sur l&#x27;inflation</span><span class="tk">XAU</span><span class="tk">NEM</span><span class="tk">WPM</span><span class="tk">FNV</span><span class="sub">Neils Christensen · Kitco News (TD Securities, Blue Line Futures, DoubleLine)</span></div>
+<p class="txt">Or ≈ 3 711 $ au moment de l'article, ≈ 3 671 $ vendredi en Asie (Saxo). TD Securities ne voit pas de hausse marquée à court terme ; pour Naeem Aslam, l'or pourrait redevenir une protection si la croissance se fissure ; Jeffrey Gundlach conseille d'acheter « à deux mains » à 3 500 $.</p>
+<div class="sc"><div class="u"><span class="k">▲ Scénario haussier</span>Supports tenus (3 700 $, puis 3 654 $ selon Streible) : l'or redevient refuge si la croissance ralentit. Horizon : moyen terme.</div><div class="d"><span class="k">▼ Scénario baissier</span>Perte de 3 654 $ : glissement vers 3 500 $, plancher de la demande des banques centrales selon Gundlach.</div></div>
+<span class="flag">Aucune analyse récente avec niveaux sur l'argent</span>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">PÉTROLE · GAZ</span><span class="w">Jeu. 10 déc.</span></div>
+<div class="body">
+<div class="top"><span class="name">Le pétrole recule, le marché se concentre sur l&#x27;excédent attendu</span><span class="tk">BRENT</span><span class="tk">TTF</span><span class="tk">TTE</span><span class="sub">Warren Patterson · ING Think, Commodities</span></div>
+<p class="txt">ING prévoit un Brent à 77 $ en moyenne en 2027 (≈ 88,3 $ vendredi) et un gaz européen (TTF) à 48 €/MWh, au plus bas depuis début octobre. Stocks européens de gaz ≈ 60 %, plus forte baisse en novembre depuis dix ans. Le golfe Persique reste le grand risque : une nouvelle escalade changerait « radicalement » le scénario.</p>
+<div class="sc"><div class="u"><span class="k">▲ Scénario haussier</span>Nouvelle escalade dans le Golfe ou froid prolongé : Brent au-dessus de 90 $, gaz en hausse, soutien à TotalEnergies (TTE).</div><div class="d"><span class="k">▼ Scénario baissier</span>Flux du Golfe rétablis au 1er semestre 2027 : Brent vers 77 $, gaz vers 48 €/MWh, pression sur TTE. Horizon : 2027.</div></div>
+</div></div></div>
+<div class="list"><div class="empty"><b>Cacao :</b> 5 575,79 $/t (5 126,38 €/t), dernier prix ICCO publié, du 9 décembre 2026, quasi stable (−0,2 %) par rapport au 8 décembre — rien à signaler.</div></div>
+</section>
+<div class="sources">
+  <strong>Sources</strong>
+  <span><a href="https://raw.githubusercontent.com/stephanebois161-art/veille-marches/donnees/donnees/calendrier.json">Fichier préparé (10 décembre, 23:52)</a> · <a href="https://exchanges.com/calendar">exchanges.com (calendrier)</a> · <a href="https://www.aljazeera.com/news/2026/12/11/will-the-us-government-shut-down-heres-what-to-know">Al Jazeera (shutdown)</a> · <a href="https://www.iux24.com/news/us-senate-shifts-toward-short-term-funding-bill-to-avert-government-shutdown-20261211/">iux24 (Sénat)</a> · <a href="https://www.home.saxo/en-sg/content/articles/macro/asia-market-quick-take--11-december-2026-11122026">Saxo (11 décembre)</a> · <a href="https://www.wsls.com/business/2026/12/10/trump-says-us-and-china-will-extend-a-trade-truce-set-to-expire-jan-10-as-he-prepares-to-meet-xi/">AP (Chine)</a> · <a href="https://globalaffairs.org/commentary/analysis/g20-leaders-are-headed-miami-what-expect-2026-summit">Chicago Council (G20)</a> · <a href="https://think.ing.com/articles/asia-week-ahead-111226/">ING (Asie)</a> · <a href="https://investor.oracle.com/investor-news/news-details/2026/Oracle-Sets-the-Date-for-its-Second-Quarter-Fiscal-Year-2027-Earnings-Announcement/default.aspx">Oracle</a> · <a href="https://news.ifyouspent.com/en/news/oracle-earnings-what-to-watch-december-2026">ifyouspent (Oracle)</a> · <a href="https://www.renaissancecapital.com/IPO-Center/News/123011/us-ipo-week-ahead-calendar-looks-muted-as-the-2026-ipo-window-narrows">Renaissance Capital</a> · <a href="https://www.tradingsat.com/cac-40-FR0003500008/actualites/cac-40-plombe-par-wall-street-et-les-craintes-sur-l-ia-le-cac-40-recule-de-14-1175408.html">BFM Bourse</a> · <a href="https://www.fool.com/coverage/stock-market-today/2026/12/10/stock-market-today-dec-10-stocks-tumble-as-hot-inflation-data-and-ai-spending-doubts-weigh-on-markets/">Motley Fool</a> · <a href="https://stockanalysis.com/news/nscale-pauses-anthropic-data-center-west-virginia/">StockAnalysis (Nscale)</a> · <a href="https://www.wsls.com/business/2026/12/11/asian-shares-sink-after-inflation-report-sends-us-stocks-tumbling/">AP (Asie)</a> · <a href="https://www.theblock.co/news/markets/2026-12-10-bitwise-sees-path-new-crypto-highs-bitcoin-christmas-crash-bets-ease-453364">The Block (Bitwise)</a> · <a href="https://www.theblock.co/news/regulation/2026-12-10-maxine-waters-retakes-house-financial-services-lead-democrats-eye-crypto-scrutiny-reports-454256">The Block (Waters)</a> · <a href="https://www.theblock.co/news/markets/2026-12-10-bitcoin-long-liquidations-near-10-billion-q4-second-highest-on-record-454274">The Block (liquidations)</a> · <a href="https://www.theblock.co/news/business/2026-12-11-washington-coinbase-staking-case-454684">The Block (Coinbase)</a> · <a href="https://www.apollo.com/wealth/insights-news/insights/daily-spark/is-the-fed-hiking-on-a-measurement-quirk">Apollo</a> · <a href="https://think.ing.com/articles/energy-price-plunge-offsets-sticky-core-us-inflation/">ING (CPI)</a> · <a href="https://think.ing.com/articles/hold-for-monthly-oil-falls-as-market-focuses-on-surplus-expectations/">ING (pétrole)</a> · <a href="https://www.kitco.com/news/article/2026-12-10/gold-still-looks-resilient-some-fear-feds-hyperfocus-inflation-mistake">Kitco</a> · <a href="https://www.icco.org/">ICCO</a></span>
+  <span>Ceci n'est pas un conseil en investissement.</span>
+</div>
+
+</div>
+</main>
+
+</body>
+</html>

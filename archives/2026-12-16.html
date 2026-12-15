@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Veille des marchés</title>
+<meta name="description" content="Programme du prochain jour de bourse : annonces économiques, événements, introductions en bourse et résultats d'entreprises, heures de Paris.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout : bandeau « tableau des départs » en tête, puis feuille de séance — heure en bloc à gauche, scénarios côte à côte */
+:root{
+  color-scheme:light;
+  --bg:#eef1f5; --surface:#ffffff; --ink:#121a26; --muted:#5b6677; --line:#dbe1e8;
+  --board:#0d1b2e; --board-ink:#f2f5f9; --board-muted:#8fa3bd;
+  --accent:#1e63d6; --hot:#f2a516;
+  --up:#0f8a54; --up-bg:#e7f6ee; --down:#cc3b2b; --down-bg:#fcebe8;
+  --warn:#9a6200; --warn-bg:#fff3d6;
+  --display:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}
+img{max-width:100%}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.in{max-width:900px;margin:0 auto}
+
+/* Bandeau */
+.board{background:var(--board);color:var(--board-ink)}
+.board .in{padding-block:30px 26px;display:flex;flex-direction:column;gap:18px}
+.eyebrow{font:700 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--hot);display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 4px rgba(242,165,22,.25)}
+h1{font:800 clamp(38px,8vw,64px)/.95 var(--display);margin:0;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
+h1 span{color:var(--board-muted);font-weight:600}
+.meta{font-size:13px;color:var(--board-muted);max-width:75ch}
+.meta b{color:var(--board-ink);font-weight:600}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.key{border:1px solid rgba(143,163,189,.35);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.key .h{font:700 26px/1 var(--mono);color:var(--hot);font-variant-numeric:tabular-nums}
+.key .l{font-size:13.5px;line-height:1.35;color:var(--board-ink)}
+
+/* Corps */
+main .in{padding-block:28px 56px;display:flex;flex-direction:column;gap:34px}
+.summary{font-size:16.5px;line-height:1.6;max-width:72ch;margin:0;border-left:4px solid var(--hot);padding:2px 0 2px 16px}
+section{display:flex;flex-direction:column;gap:12px}
+h2{font:800 26px/1.1 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h2 .n{font:700 13px/1 var(--mono);background:var(--ink);color:var(--surface);border-radius:999px;padding:5px 10px}
+h2 small{font:500 13px var(--body);text-transform:none;color:var(--muted);letter-spacing:0}
+.list{display:flex;flex-direction:column;gap:10px}
+.ev{background:var(--surface);border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:104px minmax(0,1fr);overflow:hidden}
+.ev.major{border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.t{background:#f6f8fb;border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:6px}
+.t .h{font:700 20px/1 var(--mono);font-variant-numeric:tabular-nums}
+.major .t{background:var(--ink);color:var(--surface);border-right-color:var(--ink)}
+.major .t .w{color:#c9d3e0}
+.t .w{font:600 11px/1.3 var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.body{padding:14px 16px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+.name{font:700 17px/1.3 var(--body)}
+.tk{font:700 12px/1 var(--mono);background:#e8eef8;color:var(--accent);border-radius:4px;padding:4px 6px}
+.sub{font-size:13px;color:var(--muted)}
+.nums{display:flex;flex-wrap:wrap;gap:8px}
+.num{font-size:12.5px;color:var(--muted);background:#f3f5f8;border-radius:6px;padding:5px 9px}
+.num b{color:var(--ink);font:700 13px var(--mono);font-variant-numeric:tabular-nums;margin-left:4px}
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sc div{border-radius:6px;padding:8px 10px;font-size:13.5px;line-height:1.45}
+.sc .u{background:var(--up-bg)} .sc .d{background:var(--down-bg)}
+.sc .k{display:block;font:700 11.5px/1.2 var(--body);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.sc .u .k{color:var(--up)} .sc .d .k{color:var(--down)}
+.flag{align-self:flex-start;font-size:12px;font-weight:600;color:var(--warn);background:var(--warn-bg);border-radius:4px;padding:3px 8px}
+.note{font-size:13.5px;color:var(--muted);margin:0;max-width:75ch}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:16px;color:var(--muted)}
+.empty b{color:var(--ink)}
+.sources{font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:16px}
+.sources a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:560px){
+  .ev{grid-template-columns:1fr}
+  .t{flex-direction:row;align-items:baseline;gap:10px;border-right:0;border-bottom:1px solid var(--line);padding:10px 14px}
+  .sc{grid-template-columns:1fr}
+}
+</style>
+<style id="styles-page">
+/* Layout : bandeau « tableau des départs » en tête, puis feuille de séance — heure en bloc à gauche, scénarios côte à côte */
+:root{
+  color-scheme:light;
+  --bg:#eef1f5; --surface:#ffffff; --ink:#121a26; --muted:#5b6677; --line:#dbe1e8;
+  --board:#0d1b2e; --board-ink:#f2f5f9; --board-muted:#8fa3bd;
+  --accent:#1e63d6; --hot:#f2a516;
+  --up:#0f8a54; --up-bg:#e7f6ee; --down:#cc3b2b; --down-bg:#fcebe8;
+  --warn:#9a6200; --warn-bg:#fff3d6;
+  --display:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+:root[data-theme="dark"]{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.in{max-width:900px;margin:0 auto}
+
+/* Bandeau */
+.board{background:var(--board);color:var(--board-ink)}
+.board .in{padding-block:30px 26px;display:flex;flex-direction:column;gap:18px}
+.eyebrow{font:700 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--hot);display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 4px rgba(242,165,22,.25)}
+h1{font:800 clamp(38px,8vw,64px)/.95 var(--display);margin:0;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
+h1 span{color:var(--board-muted);font-weight:600}
+.meta{font-size:13px;color:var(--board-muted);max-width:75ch}
+.meta b{color:var(--board-ink);font-weight:600}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.key{border:1px solid rgba(143,163,189,.35);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.key .h{font:700 26px/1 var(--mono);color:var(--hot);font-variant-numeric:tabular-nums}
+.key .l{font-size:13.5px;line-height:1.35;color:var(--board-ink)}
+
+/* Corps */
+main .in{padding-block:28px 56px;display:flex;flex-direction:column;gap:34px}
+.summary{font-size:16.5px;line-height:1.6;max-width:72ch;margin:0;border-left:4px solid var(--hot);padding:2px 0 2px 16px}
+section{display:flex;flex-direction:column;gap:12px}
+h2{font:800 26px/1.1 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h2 .n{font:700 13px/1 var(--mono);background:var(--ink);color:var(--surface);border-radius:999px;padding:5px 10px}
+h2 small{font:500 13px var(--body);text-transform:none;color:var(--muted);letter-spacing:0}
+h3{font:800 19px/1.1 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:8px 0 0;color:var(--ink)}
+.list{display:flex;flex-direction:column;gap:10px}
+.ev{background:var(--surface);border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:104px minmax(0,1fr);overflow:hidden}
+.ev.major{border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.t{background:#f6f8fb;border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:6px}
+.t .h{font:700 20px/1 var(--mono);font-variant-numeric:tabular-nums}
+.major .t{background:var(--ink);color:var(--surface);border-right-color:var(--ink)}
+.major .t .w{color:#c9d3e0}
+.t .w{font:600 11px/1.3 var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.body{padding:14px 16px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+.name{font:700 17px/1.3 var(--body)}
+.tk{font:700 12px/1 var(--mono);background:#e8eef8;color:var(--accent);border-radius:4px;padding:4px 6px}
+.sub{font-size:13px;color:var(--muted)}
+.txt{font-size:14px;line-height:1.5;margin:0}
+.nums{display:flex;flex-wrap:wrap;gap:8px}
+.num{font-size:12.5px;color:var(--muted);background:#f3f5f8;border-radius:6px;padding:5px 9px}
+.num b{color:var(--ink);font:700 13px var(--mono);font-variant-numeric:tabular-nums;margin-left:4px}
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sc div{border-radius:6px;padding:8px 10px;font-size:13.5px;line-height:1.45}
+.sc .u{background:var(--up-bg)} .sc .d{background:var(--down-bg)}
+.sc .k{display:block;font:700 11.5px/1.2 var(--body);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.sc .u .k{color:var(--up)} .sc .d .k{color:var(--down)}
+.flag{align-self:flex-start;font-size:12px;font-weight:600;color:var(--warn);background:var(--warn-bg);border-radius:4px;padding:3px 8px}
+.note{font-size:13.5px;color:var(--muted);margin:0;max-width:75ch}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:16px;color:var(--muted)}
+.empty b{color:var(--ink)}
+.sources{font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:16px}
+.sources a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:560px){
+  .ev{grid-template-columns:1fr}
+  .t{flex-direction:row;align-items:baseline;gap:10px;border-right:0;border-bottom:1px solid var(--line);padding:10px 14px}
+  .sc{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+<body>
+
+<header class="board gut">
+<div class="in">
+  <div class="eyebrow">Programme du prochain jour de bourse</div>
+  <h1>Mercredi 16 décembre <span>2026</span></h1>
+  <div class="keys"><div class="key"><span class="h">NUIT</span><span class="l">Mardi soir à Doral · dîner Trump–Xi : prolongation de la trêve commerciale (Impact fort)</span></div><div class="key"><span class="h">08:00</span><span class="l">Mercredi · inflation britannique de novembre, à la veille de la Banque d&#x27;Angleterre</span></div><div class="key"><span class="h">14:30</span><span class="l">Mercredi · ventes au détail américaines de novembre, seule annonce US d&#x27;importance 3</span></div></div>
+  <div class="meta">Mis à jour le <b>mardi 15 décembre vers 9h</b> · Heures de Paris · États-Unis et Europe sont tous deux à l'heure d'hiver : <b>décalage habituel de 6 heures</b>. <b>Contexte :</b> lundi, S&amp;P 500 −1,2 % à 6 984,58, Nasdaq −1,2 % à 23 308,75, Dow −1,0 % à 48 499,55 (Nvidia −3,1 %, banques en baisse, VIX 24,6) ; CAC 40 −0,17 % à 8 216,08. Mardi vers 7h50 : contrats sur le CAC 40 −0,3 %, Brent 85,07 $, WTI 77,92 $, 10 ans US 4,86 %, euro 1,0730 $, USD/JPY 161,90 ; or ≈ 3 700 $, argent ≈ 43 $ (lundi), bitcoin ≈ 46 800 $, ether ≈ 1 450 $. Oracle +2,8 % avant Bourse (Agefi-Dow Jones, AP, ETF.net, Kitco, The Block).</div>
+</div>
+</header>
+<main class="gut">
+<div class="in">
+
+<p class="summary"><strong>Mercredi 16 décembre, une seule annonce américaine d'importance 3 : les ventes au détail de novembre à 14:30</strong> (consensus stable, 0,0 %), dans un marché qui craint de nouvelles hausses de taux de la Fed (83 % de chances d'une hausse en janvier). Événement <strong>Impact fort</strong> : le <strong>dîner Trump–Xi mardi soir à Doral</strong> (nuit de mardi à mercredi à Paris), dont l'issue sur la trêve commerciale qui expire le 10 janvier donnera le ton à l'ouverture de mercredi. Autre <strong>Impact fort</strong> en cours : la <strong>pression du Congrès pour suspendre les ventes de puces IA de Nvidia à la Chine</strong>, qui a fait chuter les semi-conducteurs lundi. À 08:00, l'inflation britannique prépare la Banque d'Angleterre de jeudi.</p>
+<section>
+<h2>Annonces économiques <span class="n">1</span> <small>États-Unis · importance 3</small></h2>
+<div class="list"><div class="ev">
+<div class="t"><span class="h">14:30</span><span class="w">Mercredi · 08:30 New York</span></div>
+<div class="body">
+<div class="top"><span class="name">Ventes au détail de novembre, sur un mois</span><span class="tk">DXY</span><span class="tk">UST2Y</span><span class="tk">XAU</span><span class="tk">NDX</span><span class="tk">AMZN</span><span class="sub">thriveinmarkets · TradingView · investingLive</span></div>
+<div class="nums"><span class="num">Prévision<b>0,0 %</b></span><span class="num">Précédent<b>+0,2 %</b></span><span class="num">Hors automobile prévu<b>−0,1 % (précédent +0,6 %)</b></span></div>
+<p class="txt">Premier gros chiffre sur la consommation depuis la hausse de taux de la Fed du 9 décembre, en pleine saison des achats de fin d'année. Le marché anticipe déjà une nouvelle hausse en janvier ; un chiffre fort la conforterait, un chiffre faible relancerait le débat sur le ralentissement.</p>
+<div class="sc"><div class="u"><span class="k">▲ Au-dessus des attentes</span>Consommation solide : paris sur une hausse de la Fed en janvier renforcés, dollar et taux à 2 ans en hausse, pression sur l'or, l'argent, le Nasdaq et le bitcoin ; soutien relatif aux distributeurs (AMZN, EBAY).</div><div class="d"><span class="k">▼ En dessous</span>Signe de ralentissement : détente des taux, dollar plus faible, soutien à l'or et à l'argent ; réaction des actions ambiguë (moins de hausses de taux, mais craintes sur la croissance), CAC 40 et bitcoin plutôt soutenus.</div></div>
+<span class="flag">investing.com inaccessible ce matin : importance 3 habituelle, non vérifiée sur le site ; prévisions issues de thriveinmarkets et TradingView</span>
+</div></div></div>
+<p class="note">Fichier préparé du 15 décembre (02:54) : liste « economie » vide car investing.com a renvoyé une erreur ; calendrier vérifié sur thriveinmarkets, TradingView, investingLive, Newsquawk et 24/7 Wall St. Également mercredi, sans confirmation d'une importance 3 : production industrielle (15:15, +0,1 % attendu), PMI S&amp;P Global flash de décembre (15:45) et stocks de pétrole (16:30). Mardi à 14:30 : PPI de novembre (−0,2 % attendu), publié après l'envoi de cette veille.</p>
+</section>
+<section>
+<h2>Autres événements <span class="n">3</span> <small>y compris la nuit de mardi à mercredi</small></h2>
+<div class="list"><div class="ev major">
+<div class="t"><span class="h">NUIT</span><span class="w">Mardi soir · Doral · nuit à Paris</span></div>
+<div class="body">
+<div class="top"><span class="name">Impact fort · Dîner Trump–Xi à la clôture du G20 : la trêve commerciale en jeu</span><span class="tk">NVDA</span><span class="tk">AMD</span><span class="tk">QCOM</span><span class="tk">TSM</span><span class="tk">ASML</span><span class="tk">BABA</span><span class="tk">HKEX:1810</span><span class="sub">ThePrint (Reuters), 15 décembre</span></div>
+<div class="nums"><span class="num">Trêve actuelle<b>expire le 10 janvier</b></span><span class="num">Heure du dîner<b>non publiée</b></span></div>
+<p class="txt">Donald Trump reçoit Xi Jinping mardi soir à Doral, après un premier dîner lundi à Mar-a-Lago. Il prédit une prolongation de la trêve, qui a suspendu l'escalade des droits de douane et les restrictions chinoises sur les minerais critiques ; la Maison Blanche minimise les chances d'avancée majeure. Selon un responsable américain, les contrôles sur les puces ne seront pas abordés. Un analyste cité juge qu'un retour des droits de douane à leur pic « choquerait les marchés ».</p>
+<p class="txt"><b>Concerné :</b> semi-conducteurs (<span class="tk">NVDA</span> <span class="tk">AMD</span> <span class="tk">QCOM</span> <span class="tk">TSM</span> <span class="tk">ASML</span> <span class="tk">STMPA</span> <span class="tk">SOI</span>), valeurs chinoises (<span class="tk">BABA</span> <span class="tk">HKEX:1810</span>), luxe européen (<span class="tk">MC</span> <span class="tk">KER</span>), terres rares et métaux industriels. Mécanisme : droits de douane et approvisionnement en minerais critiques.</p>
+<div class="sc"><div class="u"><span class="k">▲ Scénario haussier</span>Trêve prolongée avec des engagements sur les minerais critiques : soulagement sur les semi-conducteurs et les valeurs chinoises à l'ouverture de mercredi, soutien au luxe et au cuivre.</div><div class="d"><span class="k">▼ Scénario baissier</span>Pas de prolongation ou menace de nouveaux droits : nouvelles ventes sur la chaîne IA déjà fragile, recul des valeurs chinoises, du yuan et des métaux industriels.</div></div>
+<span class="flag">Issue inconnue à l'heure de publication ; l'effet se verra en Asie puis à l'ouverture de mercredi</span>
+</div></div>
+<div class="ev major">
+<div class="t"><span class="h">EN COURS</span><span class="w">Washington · Congrès</span></div>
+<div class="body">
+<div class="top"><span class="name">Impact fort · Des sénateurs des deux partis demandent l'arrêt immédiat des ventes de puces IA de Nvidia à la Chine</span><span class="tk">NVDA</span><span class="tk">AMD</span><span class="tk">SMCI</span><span class="tk">TSM</span><span class="sub">Agefi-Dow Jones · ETF.net (d'après Reuters)</span></div>
+<div class="nums"><span class="num">Nvidia lundi<b>−3,1 % à 123,62 $</b></span><span class="num">Semi-conducteurs (SOXL, ×3)<b>−9,0 %</b></span></div>
+<p class="txt">Lundi, un groupe bipartisan de sénateurs a réclamé la suspension des ventes de puces IA de Nvidia à la Chine, après des informations sur les liens de Jensen Huang avec un dirigeant soupçonné d'attaches avec le renseignement chinois. Nvidia termine à quelques cents de son plus bas sur 52 semaines ; la semaine dernière, la société avait aussi signalé des risques liés au financement de l'IA dans un document publié en retard.</p>
+<p class="txt"><b>Concerné :</b> Nvidia (<span class="tk">NVDA</span>), puces IA (<span class="tk">AMD</span> <span class="tk">AVGO</span> <span class="tk">MU</span> <span class="tk">TSM</span> <span class="tk">ASML</span>), serveurs (<span class="tk">SMCI</span> <span class="tk">DELL</span>), Nasdaq. Mécanisme : contrôles à l'exportation, qui privent le secteur d'une partie du marché chinois.</p>
+<div class="sc"><div class="u"><span class="k">▲ Scénario haussier</span>Pas de suite législative rapide, ou Washington maintient les licences : rebond technique de NVDA près de son plus bas annuel et de la chaîne IA.</div><div class="d"><span class="k">▼ Scénario baissier</span>Licences suspendues ou contrôles durcis (y compris pour ASML) : NVDA casse son plus bas annuel, contagion aux semi-conducteurs et au Nasdaq.</div></div>
+<span class="flag">Aucune décision officielle ni calendrier à ce stade</span>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">08:00</span><span class="w">Mercredi · 07:00 Londres</span></div>
+<div class="body">
+<div class="top"><span class="name">Royaume-Uni : inflation de novembre, sur un an</span><span class="tk">GBPUSD</span><span class="tk">FTSE</span><span class="tk">CAC 40</span><span class="sub">investingLive (semaine)</span></div>
+<div class="nums"><span class="num">Prévision<b>3,7 %</b></span><span class="num">Précédent<b>3,6 %</b></span></div>
+<p class="txt">Dernier chiffre avant la Banque d'Angleterre jeudi à 13:00 : une hausse de 4,00 % à 4,25 % est attendue (investingLive), alors que Danske prévoit un statu quo. Le même jour : PMI flash de décembre en Europe et décision de la Riksbank.</p>
+<div class="sc"><div class="u"><span class="k">▲ Au-dessus des attentes</span>Hausse de la BoE jeudi quasi certaine : livre et taux britanniques en hausse, pression sur les valeurs immobilières et de croissance européennes.</div><div class="d"><span class="k">▼ En dessous</span>Pause de la BoE envisageable : recul de la livre, détente des taux européens, soutien aux actions.</div></div>
+</div></div></div>
+<p class="note">Mardi 15 décembre : expiration du premier blocage (« lock-up ») d'Anthropic (ANT), jusqu'à 303 millions d'actions libérées (Crypto Briefing) ; le titre a gagné 1,3 % lundi. Plus tard dans la semaine : BCE et Banque d'Angleterre jeudi 17 (hausses attendues), Banque du Japon dans la nuit de jeudi à vendredi (1,50 % attendu), échéance trimestrielle des options et contrats à terme (« quatre sorcières ») vendredi 18.</p>
+</section>
+<section>
+<h2>Introductions en bourse <span class="n">0</span></h2>
+<div class="list"><div class="empty"><b>Rien de prévu</b> mercredi 16 décembre : aucune introduction de plus d'un milliard de dollars ni liée à l'IA, la crypto ou les semi-conducteurs.</div></div>
+<p class="note">Renaissance Capital (11 décembre) : aucune introduction programmée cette semaine aux États-Unis ; décembre pourrait être le premier mois sans opération depuis janvier 2016.</p>
+</section>
+<section>
+<h2>Résultats d'entreprises <span class="n">0</span></h2>
+<div class="list"><div class="empty"><b>Rien de prévu</b> mercredi 16 décembre : aucune société de la liste ne publie (digrin, fichier préparé).</div></div>
+<p class="note">Oracle (ORCL) a publié lundi soir : voir Presse économique. Ensuite : Micron (MU, BPA prévu ≈ 38 $) et Nike (NKE) jeudi 17 après la clôture, vers 22:00-22:15 ; BlackBerry (TSX:BB) jeudi 17, vers 23:05.</p>
+</section>
+<section>
+<h2>Presse économique <span class="n">3</span> <small>depuis lundi 14 décembre 9h</small></h2>
+<div class="list"><div class="ev">
+<div class="t"><span class="h">22:19</span><span class="w">Lun. 14 · StockAnalysis</span></div>
+<div class="body">
+<div class="top"><span class="name">Oracle bat les attentes, mais son carnet de commandes recule et le flux de trésorerie plonge</span><span class="tk">ORCL</span><span class="tk">NVDA</span><span class="tk">CRWV</span><span class="sub">Reid Robertson · StockAnalysis, lundi 14 décembre, 16:19 New York</span></div>
+<p class="txt">Chiffre d'affaires +38 % à 22,1 Md$ (21,32 Md$ attendus), BPA ajusté 2,04 $ (1,89 $ attendu), cloud d'infrastructure +146 %. Mais carnet de commandes (RPO) en baisse à 638 Md$ contre 664 Md$ en août, flux de trésorerie libre de −24,4 Md$ (≈ −14,4 Md$ attendus). Oracle assure que ses investissements jusqu'en 2030 sont financés sans nouvelle levée : +2,8 % avant Bourse mardi.</p>
+<div class="sc"><div class="u"><span class="k">▲ À surveiller</span>Financement jugé rassurant : rebond d'ORCL et des fournisseurs de l'IA (NVDA, AMD, CRWV, NBIS).</div><div class="d"><span class="k">▼ À surveiller</span>Recul du carnet de commandes inexpliqué et trésorerie très négative : risque de retournement en séance.</div></div>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">22:46</span><span class="w">Lun. 14 · ETF.net</span></div>
+<div class="body">
+<div class="top"><span class="name">Wall Street recule de plus de 1 %, plombée par les puces et les banques</span><span class="tk">NVDA</span><span class="tk">TSLA</span><span class="tk">S&amp;P 500</span><span class="sub">Jason Van Steenwyk · ETF.net, lundi 14 décembre, 16:46 New York ; AP</span></div>
+<p class="txt">S&amp;P 500 −1,15 % à 6 984,58, Dow −1,01 %, Nasdaq −1,18 % ; VIX +5,9 % à 24,61. Nvidia −3,1 %, financières (XLF) −1,2 %, banques régionales (KRE) en baisse pour la 11e séance d'affilée sur la crainte de nouvelles hausses de taux. Tesla +3,8 %, 10 ans à 4,86 %.</p>
+<div class="sc"><div class="u"><span class="k">▲ À surveiller</span>Rebond possible si Oracle et le dîner Trump–Xi rassurent ; Tesla en relative force.</div><div class="d"><span class="k">▼ À surveiller</span>Volatilité en hausse et banques sous pression : un PPI ou des ventes au détail fermes prolongeraient la baisse.</div></div>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">08:07</span><span class="w">Mar. 15 · Agefi-DJ</span></div>
+<div class="body">
+<div class="top"><span class="name">L'Europe attendue en recul, les inquiétudes sur les taux et l'IA pèsent</span><span class="tk">CAC 40</span><span class="tk">EN</span><span class="tk">CAP</span><span class="sub">Agefi-Dow Jones via ABC Bourse, mardi 15 décembre, 08:07</span></div>
+<p class="txt">Contrats sur le CAC 40 −0,3 %, DAX −0,4 % ; CAC 40 lundi −0,17 % à 8 216,08. Nikkei −0,8 %, Hang Seng −1 %. Hausse de la BCE jeudi entièrement intégrée ; 83 % de chances d'une hausse de la Fed en janvier. À Paris : Vinci (consortium) remporte 382,9 M€ auprès d'ADP, Eiffage rachète l'espagnol Suris.</p>
+<div class="sc"><div class="u"><span class="k">▲ À surveiller</span>Contrat ADP pour Vinci, Capgemini (CAP) soutenu par Citi (objectif 150 €), Eiffage (EN) sur acquisition.</div><div class="d"><span class="k">▼ À surveiller</span>Valeurs technologiques et cycliques exposées à la baisse de Wall Street et à la hausse des taux.</div></div>
+</div></div></div>
+<h3>Crypto · la sélection</h3>
+<div class="list"><div class="ev">
+<div class="t"><span class="h">14:08</span><span class="w">Lun. 14 · The Block</span></div>
+<div class="body">
+<div class="top"><span class="name">Strategy n'achète que 500 bitcoins et finance surtout ses rachats d'actions de préférence</span><span class="tk">MSTR</span><span class="tk">BTC</span><span class="sub">James Hunt · The Block, lundi 14 décembre, 08:08 New York</span></div>
+<p class="txt">500 BTC pour ≈ 23,8 M$ (47 590 $ en moyenne). Strategy détient 853 500 BTC à 75 392 $ en moyenne, soit ≈ 24,5 Md$ de moins-value latente. Les 364,9 M$ levés en actions MSTR ont surtout servi à racheter 307,2 M$ d'actions de préférence STRC. Le bitcoin a mis fin à neuf semaines de baisse (≈ 47 575 $).</p>
+<div class="sc"><div class="u"><span class="k">▲ À surveiller</span>Fin de la série de baisses du bitcoin : soutien à MSTR, COIN et aux mineurs.</div><div class="d"><span class="k">▼ À surveiller</span>Achats modestes et dilution par actions ordinaires : pression sur MSTR, moins d'acheteur structurel pour le bitcoin.</div></div>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">15:39</span><span class="w">Lun. 14 · The Block</span></div>
+<div class="body">
+<div class="top"><span class="name">Bitmine achète 7 578 ethers et rachète 121 M$ de ses actions</span><span class="tk">BMNR</span><span class="tk">ETH</span><span class="sub">James Hunt · The Block, lundi 14 décembre, 09:39 New York</span></div>
+<p class="txt">Bitmine détient 6,11 millions d'ethers (≈ 8,86 Md$), 4,99 % de l'offre en circulation, près de son objectif de 5 %. Rachat de 10,27 millions d'actions à 11,81 $ en moyenne. L'ether a perdu 54 % depuis début octobre (plus bas 1 242 $) avant de remonter vers 1 454 $ ; Tom Lee juge la vague de ventes « en grande partie derrière nous ».</p>
+<div class="sc"><div class="u"><span class="k">▲ À surveiller</span>Achats réguliers et rachats d'actions : soutien à BMNR et à l'ether.</div><div class="d"><span class="k">▼ À surveiller</span>Objectif de 5 % presque atteint : un acheteur majeur de l'ether pourrait ralentir.</div></div>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">21:32</span><span class="w">Lun. 14 · The Block</span></div>
+<div class="body">
+<div class="top"><span class="name">Le régulateur bancaire américain ouvre les demandes de licence pour les émetteurs de stablecoins</span><span class="tk">CRCL</span><span class="tk">COIN</span><span class="sub">Sarah Wynn · The Block, lundi 14 décembre, 15:32 New York</span></div>
+<p class="txt">L'OCC ouvre le dépôt des demandes et une fenêtre de dérogation pour les émetteurs de stablecoins, avant l'entrée en vigueur de la loi GENIUS le 18 janvier 2027. Les émetteurs de 10 Md$ ou moins pourront être régulés par des États aux règles « substantiellement similaires » (New York, Wyoming).</p>
+<div class="sc"><div class="u"><span class="k">▲ À surveiller</span>Cadre fédéral qui se concrétise : soutien à Circle (CRCL) et Coinbase (COIN), principaux acteurs de l'USDC.</div><div class="d"><span class="k">▼ À surveiller</span>Délais serrés pendant les fêtes : risque d'interruptions pour les émetteurs non agréés à temps.</div></div>
+</div></div></div>
+<p class="note">Seuls trois articles crypto passent les critères ; CoinDesk n'a pas pu être lu à jour.</p>
+</section>
+<section>
+<h2>Analyses <span class="n">2</span></h2>
+<div class="list"><div class="ev">
+<div class="t"><span class="h">BLACKROCK</span><span class="w">Lun. 14 déc.</span></div>
+<div class="body">
+<div class="top"><span class="name">« La prochaine phase de la révolution de l'IA » : retour à la surpondération des actions américaines</span><span class="tk">NVDA</span><span class="tk">MSFT</span><span class="tk">GOOGL</span><span class="sub">Jean Boivin, Wei Li et al. · BlackRock Investment Institute, commentaire hebdomadaire</span></div>
+<p class="txt">Les estimations d'investissements des hyperscalers pour 2025-2030 ont triplé en un an, à près de 6 000 Md$ : le marché a déjà intégré une grande partie de la construction, la question devient la création de valeur. BlackRock revient à la surpondération des actions américaines après le repli, en élargissant aux utilisateurs de l'IA et aux services aux collectivités.</p>
+<div class="sc"><div class="u"><span class="k">▲ Scénario haussier</span>Valorisations redevenues attractives : rebond des actions américaines sur 6 à 12 mois, élargi des fabricants de puces aux utilisateurs de l'IA et aux services aux collectivités.</div><div class="d"><span class="k">▼ Scénario baissier</span>Doutes sur la rentabilité : fortes variations dans les deux sens sur les valeurs IA ; seule une petite partie du S&amp;P 500 en tire déjà un bénéfice. Pas de niveaux techniques.</div></div>
+<span class="flag">Tableaux de positionnement détaillés non lisibles (graphiques)</span>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">APOLLO</span><span class="w">Lun. 14 déc.</span></div>
+<div class="body">
+<div class="top"><span class="name">L'Europe de plus en plus exposée au pari américain sur l'IA</span><span class="tk">MSFT</span><span class="tk">META</span><span class="tk">AMZN</span><span class="sub">Torsten Slok · Apollo, The Daily Spark</span></div>
+<p class="txt">≈ 240 Md$ d'achats européens nets d'obligations d'entreprises américaines en un an (plus que les bons du Trésor) et ≈ 300 Md$ d'actions américaines, parmi les plus forts depuis 1991. Les hyperscalers ont levé près de 60 Md$ en devises européennes cette année, quatre fois plus qu'en 2025.</p>
+<div class="sc"><div class="u"><span class="k">▲ Scénario haussier</span>Flux européens soutenus : financement facile de l'IA, soutien au crédit et aux actions des hyperscalers. Horizon : plusieurs mois.</div><div class="d"><span class="k">▼ Scénario baissier</span>Déception sur les rendements de l'IA : retrait des investisseurs européens, dollar et crédit américain sous pression, contagion aux portefeuilles européens. Pas de niveaux techniques.</div></div>
+<span class="flag">Signature à confirmer : Huw van Steenis en titre, Torsten Slok dans l'encadré</span>
+</div></div></div>
+<p class="note">ING Think : pas de nouvelle analyse lisible depuis le 11 décembre ; Glassnode (« BTC Market Pulse : semaine 51 », 14 décembre) n'a pas pu être lu.</p>
+</section>
+<section>
+<h2>Matières premières <span class="n">2</span></h2>
+<div class="list"><div class="ev">
+<div class="t"><span class="h">OR · ARGENT</span><span class="w">Lun. 14 · Kitco</span></div>
+<div class="body">
+<div class="top"><span class="name">L'or et l'argent reculent : les attaques au Moyen-Orient relancent le pétrole et l'inflation</span><span class="tk">XAU</span><span class="tk">XAG</span><span class="tk">NEM</span><span class="tk">HL</span><span class="tk">WPM</span><span class="sub">Kitco NewsWire (rédigé avec l'aide de l'IA, relu par Kitco), lundi 14 décembre, 08:55 New York</span></div>
+<p class="txt">Or à 3 703,70 $ (−0,7 %), argent à 43,09 $ (−1,4 %) : la hausse du pétrole nourrit les anticipations d'inflation et d'un nouveau tour de vis de la Fed, ce qui l'emporte sur la demande refuge.</p>
+<div class="sc"><div class="u"><span class="k">▲ Scénario haussier</span>Or au-dessus de 3 737 $ puis 3 748,60 $, signal plus fort au-dessus de 3 843 $ ; argent au-dessus de 44,30 $ puis 45,74 $. Horizon : court terme.</div><div class="d"><span class="k">▼ Scénario baissier</span>Or sous 3 674,70 $ puis 3 642 $, ouvrant la voie à 3 555 $ ; argent sous 42,85 $ puis 42,34 $, cible 40,43 $.</div></div>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">OR</span><span class="w">Lun. 14 · Kitco</span></div>
+<div class="body">
+<div class="top"><span class="name">HSBC Private Bank : l'or et les obligations ont plus de potentiel au 1er semestre 2027 que ne le prévoit le marché</span><span class="tk">XAU</span><span class="tk">FNV</span><span class="tk">RGLD</span><span class="sub">Ernest Hoffman · Kitco News, lundi 14 décembre, 15:04 New York</span></div>
+<p class="txt">HSBC attend une dernière hausse de la Fed en mars puis une pause quand l'inflation sous-jacente reculera : ce chemin plus accommodant profiterait à l'or et aux obligations dans les prochains mois. L'or, passé « bien au-dessus de 5 000 $ » cette année, est retombé vers 3 700 $.</p>
+<div class="sc"><div class="u"><span class="k">▲ Scénario haussier</span>Fed en pause au printemps : rebond de l'or et des sociétés de redevances (FNV, RGLD). Horizon : 1er semestre 2027.</div><div class="d"><span class="k">▼ Scénario baissier</span>Inflation tenace et hausses au-delà de mars : l'or reste sous pression, dollar fort. Pas de niveaux chiffrés.</div></div>
+<span class="flag">Aucun objectif de prix dans l'article</span>
+</div></div></div>
+<p class="note">Pétrole et gaz : pas d'analyse ING lisible depuis le 11 décembre. Faits du jour : Brent 85,07 $, WTI 77,92 $ ; Morgan Stanley prévoit un excédent de 2,8 millions de barils par jour en 2027, face aux attaques houthies sur des cibles saoudiennes et aux attaques de tankers près d'Ormuz (Agefi-Dow Jones).</p>
+<div class="list"><div class="empty"><b>Cacao :</b> 5 344,86 $/t (4 958,43 €/t), dernier prix ICCO publié, du 11 décembre 2026, en baisse de 0,7 % par rapport au 10 décembre ; pas d'analyse récente fiable — rien à signaler.</div></div>
+</section>
+<div class="sources">
+  <strong>Sources</strong>
+  <span><a href="https://raw.githubusercontent.com/stephanebois161-art/veille-marches/donnees/donnees/calendrier.json">Fichier préparé (15 décembre, 02:54)</a> · <a href="https://thriveinmarkets.com/de/calendar/indicator/retail-sales/">thriveinmarkets (ventes au détail)</a> · <a href="https://investinglive.com/news/what-s-on-tap-next-week-us-retail-sales-and-three-big-central-bank-decisions/">investingLive (semaine)</a> · <a href="https://247wallst.com/investing/2026/12/13/the-fed-just-raised-rates-5-economic-reports-this-week-could-shake-wall-street/">24/7 Wall St</a> · <a href="https://www.newsquawk.com/headlines/newsquawk-weekly-economic-release-13---18th-december-2026">Newsquawk</a> · <a href="https://theprint.in/world/trump-xi-take-centre-stage-at-g20-as-trade-truce-nears-expiry/3126921/">ThePrint / Reuters (Trump–Xi)</a> · <a href="https://cryptobriefing.com/anthropic-lock-up-expiration-december-15/">Crypto Briefing (Anthropic)</a> · <a href="https://www.renaissancecapital.com/IPO-Center/News/123087/us-ipo-week-ahead-quiet-december-ipo-market-continues">Renaissance Capital</a> · <a href="https://www.digrin.com/stocks/earnings_calendar/2026-12-16">digrin (résultats)</a> · <a href="https://stockanalysis.com/news/orcl-q2-fy2027-earnings-beat">StockAnalysis (Oracle)</a> · <a href="https://etf.net/news/stocks-fall-on-ai-bank-worries-2026-12-14">ETF.net (Wall Street)</a> · <a href="https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-monday-12142026-nid14122026/">AP (indices)</a> · <a href="https://www.abcbourse.com/marches/l-europe-attendue-en-recul-les-inquietudes-sur-les-taux-et-l-ia-pesent_707626">ABC Bourse (ouverture)</a> · <a href="https://www.theblock.co/news/business/2026-12-14-dots-dont-panic-michael-saylor-strategy-bitcoin-ends-nine-week-losing-streak-455132">The Block (Strategy)</a> · <a href="https://www.theblock.co/news/business/2026-12-14-tom-lee-says-risk-asset-selloff-largely-behind-us-bitmine-buys-7578-eth-repurchases-121-million-in-shares-455142">The Block (Bitmine)</a> · <a href="https://www.theblock.co/news/regulation/2026-12-14-occ-opens-stablecoin-license-window-ahead-genius-act-holiday-crunch-issuers-455353">The Block (OCC)</a> · <a href="https://www.blackrock.com/institutions/en-us/insights/thought-leadership/weekly-commentary">BlackRock</a> · <a href="https://www.apollo.com/wealth/insights-news/insights/daily-spark/europes-growing-exposure-to-us-ai-returns">Apollo</a> · <a href="https://www.kitco.com/news/article/2026-12-14/gold-and-silver-slide-renewed-middle-east-attacks-boost-oil-fuel-inflation">Kitco (or et argent)</a> · <a href="https://www.kitco.com/news/article/2026-12-14/gold-and-bonds-have-more-upside-h1-2027-market-pricing-hsbc-private-bank">Kitco (HSBC)</a> · <a href="https://www.icco.org/">ICCO</a></span>
+  <span>Ceci n'est pas un conseil en investissement.</span>
+</div>
+
+</div>
+</main>
+
+</body>
+</html>

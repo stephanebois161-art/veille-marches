@@ -1,0 +1,122 @@
+{
+ "genere_le_utc": "2026-12-17T13:12:22Z",
+ "genere_le_paris": "2026-12-17 14:12",
+ "prochain_jour_de_bourse": "2026-12-18",
+ "fenetre": {
+  "debut": "2026-12-17",
+  "fin": "2026-12-27"
+ },
+ "lisez_moi": "Heures en heure de Paris. economie = investing.com, États-Unis, importance 3 uniquement (calendrier_tradingview = contrôle). resultats = sociétés suivies uniquement ; « moment » (avant l'ouverture / après la clôture) est fiable, heure_paris est indicative (souvent l'heure d'ouverture ou de clôture) et vide quand rien n'est annoncé. dates_concordantes = false : TradingView et Nasdaq ne donnent pas la même date, à vérifier. erreurs = sources en panne ce jour-là.",
+ "economie": [],
+ "calendrier_tradingview": [
+  {
+   "date_paris": "2026-12-17",
+   "heure_paris": "14:30",
+   "titre": "Housing Starts",
+   "prevision": 1.254,
+   "precedent": 1.309,
+   "source": "tradingview"
+  },
+  {
+   "date_paris": "2026-12-17",
+   "heure_paris": "14:30",
+   "titre": "Building Permits Prel",
+   "prevision": 1.31,
+   "precedent": 1.295,
+   "source": "tradingview"
+  },
+  {
+   "date_paris": "2026-12-23",
+   "heure_paris": "14:30",
+   "titre": "Personal Spending MoM",
+   "prevision": null,
+   "precedent": 0.3,
+   "source": "tradingview"
+  },
+  {
+   "date_paris": "2026-12-23",
+   "heure_paris": "14:30",
+   "titre": "Core PCE Price Index MoM",
+   "prevision": 0.2,
+   "precedent": 0.3,
+   "source": "tradingview"
+  },
+  {
+   "date_paris": "2026-12-23",
+   "heure_paris": "14:30",
+   "titre": "Personal Income MoM",
+   "prevision": null,
+   "precedent": 0.7,
+   "source": "tradingview"
+  },
+  {
+   "date_paris": "2026-12-23",
+   "heure_paris": "14:30",
+   "titre": "GDP Growth Rate QoQ Final",
+   "prevision": 4.3,
+   "precedent": 2.2,
+   "source": "tradingview"
+  },
+  {
+   "date_paris": "2026-12-23",
+   "heure_paris": "14:30",
+   "titre": "Durable Goods Orders MoM",
+   "prevision": -0.3,
+   "precedent": 0.2,
+   "source": "tradingview"
+  }
+ ],
+ "resultats": [
+  {
+   "groupe": "US",
+   "symbole": "NASDAQ:MU",
+   "ticker": "MU",
+   "societe": "Micron Technology, Inc.",
+   "date_paris": "2026-12-17",
+   "heure_paris": "22:01",
+   "moment": "après la clôture",
+   "bpa_prevu": 38.4958,
+   "ca_prevu": 62280087652,
+   "source": "tradingview",
+   "nasdaq": {
+    "date": "2026-12-17",
+    "moment": "après la clôture",
+    "bpa_prevu": "$38.22"
+   },
+   "dates_concordantes": true
+  },
+  {
+   "groupe": "US",
+   "symbole": "NYSE:NKE",
+   "ticker": "NKE",
+   "societe": "NIKE, Inc. Class B",
+   "date_paris": "2026-12-17",
+   "heure_paris": "22:15",
+   "moment": "après la clôture",
+   "bpa_prevu": 0.3859,
+   "ca_prevu": 11109183641,
+   "source": "tradingview",
+   "nasdaq": {
+    "date": "2026-12-17",
+    "moment": "après la clôture",
+    "bpa_prevu": "$0.36"
+   },
+   "dates_concordantes": true
+  },
+  {
+   "groupe": "Autres places",
+   "symbole": "TSX:BB",
+   "ticker": "BB",
+   "societe": "BlackBerry Limited",
+   "date_paris": "2026-12-17",
+   "heure_paris": "23:05",
+   "moment": "après la clôture",
+   "bpa_prevu": 0.0499,
+   "ca_prevu": 147732443.6,
+   "source": "tradingview"
+  }
+ ],
+ "erreurs": [
+  "investing.com inaccessible : HTTP Error 403: Forbidden"
+ ]
+}

@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Veille des marchés</title>
+<meta name="description" content="Programme du prochain jour de bourse : annonces économiques, événements, introductions en bourse et résultats d'entreprises, heures de Paris.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout : bandeau « tableau des départs » en tête, puis feuille de séance — heure en bloc à gauche, scénarios côte à côte */
+:root{
+  color-scheme:light;
+  --bg:#eef1f5; --surface:#ffffff; --ink:#121a26; --muted:#5b6677; --line:#dbe1e8;
+  --board:#0d1b2e; --board-ink:#f2f5f9; --board-muted:#8fa3bd;
+  --accent:#1e63d6; --hot:#f2a516;
+  --up:#0f8a54; --up-bg:#e7f6ee; --down:#cc3b2b; --down-bg:#fcebe8;
+  --warn:#9a6200; --warn-bg:#fff3d6;
+  --display:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}
+img{max-width:100%}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.in{max-width:900px;margin:0 auto}
+
+/* Bandeau */
+.board{background:var(--board);color:var(--board-ink)}
+.board .in{padding-block:30px 26px;display:flex;flex-direction:column;gap:18px}
+.eyebrow{font:700 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--hot);display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 4px rgba(242,165,22,.25)}
+h1{font:800 clamp(38px,8vw,64px)/.95 var(--display);margin:0;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
+h1 span{color:var(--board-muted);font-weight:600}
+.meta{font-size:13px;color:var(--board-muted);max-width:75ch}
+.meta b{color:var(--board-ink);font-weight:600}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.key{border:1px solid rgba(143,163,189,.35);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.key .h{font:700 26px/1 var(--mono);color:var(--hot);font-variant-numeric:tabular-nums}
+.key .l{font-size:13.5px;line-height:1.35;color:var(--board-ink)}
+
+/* Corps */
+main .in{padding-block:28px 56px;display:flex;flex-direction:column;gap:34px}
+.summary{font-size:16.5px;line-height:1.6;max-width:72ch;margin:0;border-left:4px solid var(--hot);padding:2px 0 2px 16px}
+section{display:flex;flex-direction:column;gap:12px}
+h2{font:800 26px/1.1 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h2 .n{font:700 13px/1 var(--mono);background:var(--ink);color:var(--surface);border-radius:999px;padding:5px 10px}
+h2 small{font:500 13px var(--body);text-transform:none;color:var(--muted);letter-spacing:0}
+.list{display:flex;flex-direction:column;gap:10px}
+.ev{background:var(--surface);border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:104px minmax(0,1fr);overflow:hidden}
+.ev.major{border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.t{background:#f6f8fb;border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:6px}
+.t .h{font:700 20px/1 var(--mono);font-variant-numeric:tabular-nums}
+.major .t{background:var(--ink);color:var(--surface);border-right-color:var(--ink)}
+.major .t .w{color:#c9d3e0}
+.t .w{font:600 11px/1.3 var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.body{padding:14px 16px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+.name{font:700 17px/1.3 var(--body)}
+.tk{font:700 12px/1 var(--mono);background:#e8eef8;color:var(--accent);border-radius:4px;padding:4px 6px}
+.sub{font-size:13px;color:var(--muted)}
+.nums{display:flex;flex-wrap:wrap;gap:8px}
+.num{font-size:12.5px;color:var(--muted);background:#f3f5f8;border-radius:6px;padding:5px 9px}
+.num b{color:var(--ink);font:700 13px var(--mono);font-variant-numeric:tabular-nums;margin-left:4px}
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sc div{border-radius:6px;padding:8px 10px;font-size:13.5px;line-height:1.45}
+.sc .u{background:var(--up-bg)} .sc .d{background:var(--down-bg)}
+.sc .k{display:block;font:700 11.5px/1.2 var(--body);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.sc .u .k{color:var(--up)} .sc .d .k{color:var(--down)}
+.flag{align-self:flex-start;font-size:12px;font-weight:600;color:var(--warn);background:var(--warn-bg);border-radius:4px;padding:3px 8px}
+.note{font-size:13.5px;color:var(--muted);margin:0;max-width:75ch}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:16px;color:var(--muted)}
+.empty b{color:var(--ink)}
+.sources{font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:16px}
+.sources a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:560px){
+  .ev{grid-template-columns:1fr}
+  .t{flex-direction:row;align-items:baseline;gap:10px;border-right:0;border-bottom:1px solid var(--line);padding:10px 14px}
+  .sc{grid-template-columns:1fr}
+}
+</style>
+<style id="styles-page">
+/* Layout : bandeau « tableau des départs » en tête, puis feuille de séance — heure en bloc à gauche, scénarios côte à côte */
+:root{
+  color-scheme:light;
+  --bg:#eef1f5; --surface:#ffffff; --ink:#121a26; --muted:#5b6677; --line:#dbe1e8;
+  --board:#0d1b2e; --board-ink:#f2f5f9; --board-muted:#8fa3bd;
+  --accent:#1e63d6; --hot:#f2a516;
+  --up:#0f8a54; --up-bg:#e7f6ee; --down:#cc3b2b; --down-bg:#fcebe8;
+  --warn:#9a6200; --warn-bg:#fff3d6;
+  --display:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+:root[data-theme="dark"]{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.in{max-width:900px;margin:0 auto}
+
+/* Bandeau */
+.board{background:var(--board);color:var(--board-ink)}
+.board .in{padding-block:30px 26px;display:flex;flex-direction:column;gap:18px}
+.eyebrow{font:700 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--hot);display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 4px rgba(242,165,22,.25)}
+h1{font:800 clamp(38px,8vw,64px)/.95 var(--display);margin:0;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
+h1 span{color:var(--board-muted);font-weight:600}
+.meta{font-size:13px;color:var(--board-muted);max-width:75ch}
+.meta b{color:var(--board-ink);font-weight:600}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.key{border:1px solid rgba(143,163,189,.35);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.key .h{font:700 26px/1 var(--mono);color:var(--hot);font-variant-numeric:tabular-nums}
+.key .l{font-size:13.5px;line-height:1.35;color:var(--board-ink)}
+
+/* Corps */
+main .in{padding-block:28px 56px;display:flex;flex-direction:column;gap:34px}
+.summary{font-size:16.5px;line-height:1.6;max-width:72ch;margin:0;border-left:4px solid var(--hot);padding:2px 0 2px 16px}
+section{display:flex;flex-direction:column;gap:12px}
+h2{font:800 26px/1.1 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h2 .n{font:700 13px/1 var(--mono);background:var(--ink);color:var(--surface);border-radius:999px;padding:5px 10px}
+h2 small{font:500 13px var(--body);text-transform:none;color:var(--muted);letter-spacing:0}
+h3{font:800 19px/1.1 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:8px 0 0;color:var(--ink)}
+.list{display:flex;flex-direction:column;gap:10px}
+.ev{background:var(--surface);border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:104px minmax(0,1fr);overflow:hidden}
+.ev.major{border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.t{background:#f6f8fb;border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:6px}
+.t .h{font:700 20px/1 var(--mono);font-variant-numeric:tabular-nums}
+.major .t{background:var(--ink);color:var(--surface);border-right-color:var(--ink)}
+.major .t .w{color:#c9d3e0}
+.t .w{font:600 11px/1.3 var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.body{padding:14px 16px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+.name{font:700 17px/1.3 var(--body)}
+.tk{font:700 12px/1 var(--mono);background:#e8eef8;color:var(--accent);border-radius:4px;padding:4px 6px}
+.sub{font-size:13px;color:var(--muted)}
+.txt{font-size:14px;line-height:1.5;margin:0}
+.nums{display:flex;flex-wrap:wrap;gap:8px}
+.num{font-size:12.5px;color:var(--muted);background:#f3f5f8;border-radius:6px;padding:5px 9px}
+.num b{color:var(--ink);font:700 13px var(--mono);font-variant-numeric:tabular-nums;margin-left:4px}
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sc div{border-radius:6px;padding:8px 10px;font-size:13.5px;line-height:1.45}
+.sc .u{background:var(--up-bg)} .sc .d{background:var(--down-bg)}
+.sc .k{display:block;font:700 11.5px/1.2 var(--body);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.sc .u .k{color:var(--up)} .sc .d .k{color:var(--down)}
+.flag{align-self:flex-start;font-size:12px;font-weight:600;color:var(--warn);background:var(--warn-bg);border-radius:4px;padding:3px 8px}
+.note{font-size:13.5px;color:var(--muted);margin:0;max-width:75ch}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:16px;color:var(--muted)}
+.empty b{color:var(--ink)}
+.sources{font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:16px}
+.sources a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:560px){
+  .ev{grid-template-columns:1fr}
+  .t{flex-direction:row;align-items:baseline;gap:10px;border-right:0;border-bottom:1px solid var(--line);padding:10px 14px}
+  .sc{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+<body>
+
+<header class="board gut">
+<div class="in">
+  <div class="eyebrow">Programme du prochain jour de bourse</div>
+  <h1>Mardi 22 décembre <span>2026</span></h1>
+  <div class="keys"><div class="key"><span class="h">Lundi</span><span class="l">Chambre des représentants : vote attendu sur les contrôles d&#x27;exportation de puces IA (Impact fort)</span></div><div class="key"><span class="h">En continu</span><span class="l">Ormuz : nouvelles frappes sur des navires, Brent vers 90 $ (Impact fort)</span></div><div class="key"><span class="h">16:00</span><span class="l">Mardi · Confiance des consommateurs du Conference Board (décembre)</span></div></div>
+  <div class="meta">Mis à jour le <b>lundi 21 décembre vers 9h</b> · Heures de Paris · États-Unis et Europe sont tous deux à l'heure d'hiver : <b>décalage habituel de 6 heures</b>. <b>Contexte :</b> vendredi, S&amp;P 500 +1,46 % à 7 301,33, Nasdaq +1,92 % à 24 888,18, Dow +1,23 % à 49 574,63 (Nasdaq +5,5 % sur la semaine) ; VIX 17,4. Lundi vers 7h50 : contrats CAC 40 −0,2 %, Nikkei +1,6 %, Kospi +2,8 %, Brent 90,1 $, WTI 80,9 $, 10 ans US 4,99 %, euro 1,068 $, or vers 3 657 $ vendredi soir, bitcoin vers 46 700 $ dimanche (Reuters, ABC Bourse, Danske via FXStreet, Kitco, The Block). Semaine courte : jeudi 24, Paris ferme à 14:00 et Wall Street à 19:00 ; vendredi 25, marchés fermés.</div>
+</div>
+</header>
+<main class="gut">
+<div class="in">
+
+<p class="summary"><strong>Mardi 22 décembre, une seule annonce américaine majeure</strong> : la confiance des consommateurs du Conference Board à <strong>16:00</strong> (≈ 101,5 attendu après 103,3), dans une semaine de Noël à faible liquidité avant le PCE de mercredi. Deux sujets <strong>Impact fort</strong> : les <strong>lois américaines sur l'exportation de puces IA</strong> votées au Sénat dimanche, attendues à la Chambre lundi (NVDA, AMD, semi-conducteurs), et le <strong>risque pétrolier à Ormuz</strong>, avec un Brent revenu vers 90 $.</p>
+<section>
+<h2>Annonces économiques <span class="n">1</span> <small>États-Unis · importance 3</small></h2>
+<div class="list"><div class="ev">
+<div class="t"><span class="h">16:00</span><span class="w">Mardi · 10:00 New York</span></div>
+<div class="body">
+<div class="top"><span class="name">Confiance des consommateurs du Conference Board (décembre)</span><span class="tk">USD</span><span class="tk">NDX</span><span class="tk">XAU</span><span class="tk">BTC</span><span class="sub">Agefi-Dow Jones (agenda) · Barron&#x27;s via Oninvest · investinglive</span></div>
+<div class="nums"><span class="num">Prévision<b>≈ 101,5</b></span><span class="num">Précédent<b>103,3</b></span></div>
+<p class="txt">En novembre, l&#x27;indice avait bondi à 103,3 (92,5 attendu), plus haut depuis près de deux ans. Après les chiffres de mercredi (PCE, PIB), c&#x27;est le dernier gros indicateur de moral avant Noël.</p>
+<div class="sc"><div class="u"><span class="k">▲ Au-dessus</span>Consommation solide : dollar ferme, taux longs vers 5 %, or et bitcoin sous pression ; plutôt favorable aux valeurs de consommation, moins aux valeurs de croissance sensibles aux taux.</div><div class="d"><span class="k">▼ En dessous</span>Moral en recul : détente des taux et du dollar, soutien à l&#x27;or, à l&#x27;argent et au Nasdaq ; risque de lecture « ralentissement » si la baisse est forte.</div></div>
+<span class="flag">Date à confirmer : Agefi-Dow Jones, investrade, Danske et Barron&#x27;s la placent mardi 22, financecalendar (« impact élevé ») le mardi 29 décembre. Prévision : consensus Barron&#x27;s, non vérifié sur investing.com.</span>
+</div></div>
+</div>
+<p class="note">investing.com inaccessible (erreur 403 dans le fichier préparé, qui date du 17 décembre et a donc été écarté) : recherche web. Le reste de la semaine : mercredi 23 à 14:30, PCE de novembre (sous-jacent ≈ +0,2 % sur un mois), PIB du 3e trimestre (≈ 4,3 %) et commandes de biens durables ; 16:00 ventes de logements neufs ; jeudi 24, inscriptions au chômage.</p>
+</section>
+<section>
+<h2>Autres événements <span class="n">3</span> <small>y compris lundi</small></h2>
+<div class="list"><div class="ev major">
+<div class="t"><span class="h">Lundi</span><span class="w">Heure non publiée</span></div>
+<div class="body">
+<div class="top"><span class="name">Impact fort · Puces IA : la Chambre doit se prononcer après le vote du Sénat</span><span class="tk">NVDA</span><span class="tk">AMD</span><span class="tk">AVGO</span><span class="tk">ARM</span><span class="tk">TSM</span><span class="tk">ASML</span><span class="tk">MU</span><span class="sub">Al Jazeera, 21 déc. · Reuters via Boursorama · Oninvest</span></div>
+<p class="txt">Dimanche, le Sénat a adopté sans opposition trois textes : Chip Security Act (traçage de la localisation des puces exportées), AI Overwatch Act (durcissement des exportations de puces IA vers la Chine) et MATCH Act (coordination avec les alliés sur les équipements de fabrication). Contexte : enquête du Congrès sur des puces Nvidia arrivées en Chine. Citi juge les semi-conducteurs « le secteur qui subit le plus de pression ».</p>
+<p class="txt"><b>Concerné :</b> semi-conducteurs IA (NVDA, AMD, AVGO, ARM, TSM, MU), équipementiers (ASML), serveurs (SMCI, DELL) ; mécanisme : réglementation des exportations et perte de débouchés en Chine.</p>
+<div class="sc"><div class="u"><span class="k">▲ Scénario haussier</span>Texte édulcoré ou vote repoussé : rattrapage des semi-conducteurs, déjà amorcé la semaine dernière (SOX +8,65 % jeudi).</div><div class="d"><span class="k">▼ Scénario baissier</span>Adoption rapide à la Chambre : pression sur NVDA, AMD et la chaîne des équipementiers (ASML, STMPA par contagion).</div></div>
+<span class="flag">Al Jazeera annonce un vote de la Chambre lundi ; Oninvest parle d&#x27;un vote en commission des affaires étrangères. Effet chiffré non publié.</span>
+</div></div>
+<div class="ev major">
+<div class="t"><span class="h">Continu</span><span class="w">Golfe persique</span></div>
+<div class="body">
+<div class="top"><span class="name">Impact fort · Ormuz : nouvelles frappes, le pétrole reste vers 90 $</span><span class="tk">BRENT</span><span class="tk">WTI</span><span class="tk">TTE</span><span class="sub">Investing.com (21 déc., 01:35 New York) · ABC Bourse, 07:58</span></div>
+<div class="nums"><span class="num">Brent<b>90,1 $</b></span><span class="num">WTI<b>80,9 $</b></span><span class="num">Brent semaine<b>≈ +6 %</b></span></div>
+<p class="txt">L&#x27;UKMTO signale un vraquier touché par un projectile à Ormuz lundi, après un pétrolier dimanche ; les Houthis ont visé un quai près de la raffinerie saoudienne de Jazan (400 000 b/j). Contrepoids : excédent mondial attendu en 2027.</p>
+<p class="txt"><b>Concerné :</b> pétrole, pétrolières (TTE), or valeur refuge ; indirectement inflation et taux longs, donc valeurs de croissance. Mécanisme : menace sur l&#x27;offre du Golfe.</p>
+<div class="sc"><div class="u"><span class="k">▲ Escalade</span>Perturbation durable à Ormuz : Brent au-dessus de 90 $, soutien à TTE, pression sur les taux et le Nasdaq.</div><div class="d"><span class="k">▼ Accalmie</span>Pas de nouvelle attaque : retour du thème de l&#x27;excédent 2027, repli du pétrole, détente des taux.</div></div>
+<span class="flag">Effet sur les actions et le bitcoin non chiffré par les sources</span>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">08:00</span><span class="w">Mardi · Londres</span></div>
+<div class="body">
+<div class="top"><span class="name">Royaume-Uni : PIB du 3e trimestre (estimation suivante)</span><span class="tk">GBP</span><span class="tk">FTSE</span><span class="sub">Agefi-Dow Jones (agenda) · Trading Economics</span></div>
+<div class="nums"><span class="num">Attendu<b>+0,7 %</b></span><span class="num">T2<b>+0,5 %</b></span></div>
+<p class="txt">Révision du PIB britannique, la veille d&#x27;une séance américaine chargée.</p>
+<div class="sc"><div class="u"><span class="k">▲ Au-dessus</span>Livre soutenue, gilts sous pression : la Banque d&#x27;Angleterre garde la porte ouverte à une hausse en février.</div><div class="d"><span class="k">▼ En dessous</span>Livre en repli, détente des gilts : impact limité sur les marchés américains et français.</div></div>
+<span class="flag">Trading Economics parle de PIB « final », Agefi-Dow Jones de « deuxième estimation »</span>
+</div></div>
+</div>
+<p class="note">Lundi (aujourd&#x27;hui) : confiance des consommateurs de la zone euro à 16:00 (≈ −16,5 attendu après −16,9) ; les nouveaux Nasdaq-100 (entrée d&#x27;Anthropic, sortie de CoreWeave) et S&amp;P 500 sont en vigueur. La Chine a laissé ses taux LPR inchangés (3,0 % et 3,5 %).</p>
+</section>
+<section>
+<h2>Introductions en bourse <span class="n">0</span></h2>
+<div class="list"><div class="empty"><b>Rien de prévu</b> mardi 22 décembre : aucune introduction de plus d'un milliard de dollars ni liée à l'IA, la crypto ou les semi-conducteurs.</div></div>
+<p class="note">Renaissance Capital (11 décembre) : décembre pourrait être le premier mois sans introduction depuis janvier 2016 ; American Barrick Gold (≈ 6 Md$) a mis à jour son dossier, sans date.</p>
+</section>
+<section>
+<h2>Résultats d&#x27;entreprises <span class="n">0</span></h2>
+<div class="list"><div class="empty"><b>Rien de prévu</b> mardi 22 décembre : aucune société de la liste ne publie (digrin : seulement Paychex et Hornbach avant l'ouverture ; KB Home après la clôture, hors liste).</div></div>
+</section>
+<section>
+<h2>Presse économique <span class="n">4</span> <small>depuis vendredi 18 décembre 9h</small></h2>
+<div class="list"><div class="ev">
+<div class="t"><span class="h">≈ 02:46</span><span class="w">Lun. 21 · Al Jazeera</span></div>
+<div class="body">
+<div class="top"><span class="name">Le Sénat adopte les contrôles d&#x27;exportation de puces dans le sillage de l&#x27;affaire Nvidia</span><span class="tk">NVDA</span><span class="tk">AMD</span><span class="tk">ASML</span><span class="sub">Al Jazeera, 21 déc. 01:46 (fuseau non précisé)</span></div>
+<p class="txt">Trois textes adoptés sans opposition dans la nuit de samedi à dimanche (traçage des puces, durcissement vers la Chine, coordination sur les équipements). La Chambre doit examiner des textes similaires lundi. Jensen Huang a été entendu plusieurs fois par le Congrès en décembre.</p>
+<div class="sc"><div class="u"><span class="k">▲ À surveiller</span>Contenu déjà anticipé par le marché : effet limité, rattrapage des semi-conducteurs.</div><div class="d"><span class="k">▼ À surveiller</span>Nvidia, AMD et les équipementiers (ASML) pénalisés par la perte du marché chinois.</div></div>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">07:35</span><span class="w">Lun. 21 · Investing.com</span></div>
+<div class="body">
+<div class="top"><span class="name">Le pétrole monte encore avec les attaques de navires</span><span class="tk">BRENT</span><span class="tk">WTI</span><span class="tk">TTE</span><span class="sub">Ayushman Ojha · Investing.com, mis à jour 01:35 New York</span></div>
+<p class="txt">Brent ≈ 90,12 $ (+0,1 %), WTI ≈ 80,82 $ ; Brent +6,2 % la semaine dernière, première hausse en trois semaines. Iran et Houthis multiplient les attaques ; les raffineries russes tournent à environ la moitié de leur capacité après des frappes de drones ukrainiens.</p>
+<div class="sc"><div class="u"><span class="k">▲ À surveiller</span>TTE et pétrolières, or valeur refuge si l&#x27;escalade continue.</div><div class="d"><span class="k">▼ À surveiller</span>Compagnies aériennes, transport, valeurs de croissance via les taux ; repli rapide du baril si accalmie.</div></div>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">07:51</span><span class="w">Lun. 21 · Reuters</span></div>
+<div class="body">
+<div class="top"><span class="name">Séance sans relief attendue en Europe, Wall Street finit la semaine en hausse</span><span class="tk">CAC 40</span><span class="tk">MU</span><span class="tk">NDX</span><span class="sub">Claude Chendjou · Reuters via Boursorama</span></div>
+<p class="txt">Vendredi : Dow +1,23 % à 49 574,63, S&amp;P 500 +1,46 % à 7 301,33, Nasdaq +1,92 % à 24 888,18 ; semi-conducteurs en retrait après les signaux de Micron. Lundi : CAC 40 attendu ≈ −0,25 %, Nikkei +1,58 %, Kospi +2,76 % ; euro 1,0683 $ après un plus bas de 21 mois.</p>
+<div class="sc"><div class="u"><span class="k">▲ À surveiller</span>Rebond prolongé (Nasdaq +10 % depuis le 20 novembre) dans une semaine de Noël souvent porteuse.</div><div class="d"><span class="k">▼ À surveiller</span>Taux à 10 ans vers 5 % et dollar fort : rechute des valeurs de croissance, de l&#x27;or et du bitcoin.</div></div>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">07:58</span><span class="w">Lun. 21 · Agefi-DJ</span></div>
+<div class="body">
+<div class="top"><span class="name">Paris : SFR racheté par Bouygues, Orange et Free ; Vinci abaisse ses prévisions</span><span class="tk">EN</span><span class="tk">CA</span><span class="tk">DG</span><span class="sub">ABC Bourse (Agefi-Dow Jones), lundi 21 décembre, 07:58</span></div>
+<p class="txt">Bouygues Telecom, Orange et Free s&#x27;accordent pour racheter les principaux actifs d&#x27;Altice France, dont SFR, pour une valeur d&#x27;entreprise de 20,35 Md€ (annonce samedi). Vinci a réduit vendredi sa prévision 2026 en raison de la fiscalité française ; Bouygues, Eiffage et Vinci signent ≈ 14 Md€ de contrats EPR2 avec EDF. BNP Paribas cède son crédit à la consommation au Portugal à CaixaBank pour 620 M€.</p>
+<div class="sc"><div class="u"><span class="k">▲ À surveiller</span>Bouygues (EN) et Orange : consolidation à trois opérateurs, meilleure tarification attendue.</div><div class="d"><span class="k">▼ À surveiller</span>Coût et dette de l&#x27;opération, feu vert des autorités de concurrence ; Vinci pénalisé par la fiscalité.</div></div>
+</div></div>
+</div>
+<h3>Crypto · la sélection</h3>
+<div class="list"><div class="ev">
+<div class="t"><span class="h">22:15</span><span class="w">Ven. 18 · The Block</span></div>
+<div class="body">
+<div class="top"><span class="name">Binance lance des contrats perpétuels sur l&#x27;or, l&#x27;argent, SanDisk et les semi-conducteurs</span><span class="tk">SNDK</span><span class="tk">XAU</span><span class="tk">XAG</span><span class="sub">Kyle Baird · The Block, 16:16 New York</span></div>
+<p class="txt">Contrats réglés en USDC, 24 h/24 dès lundi, levier jusqu&#x27;à 100x sur l&#x27;or et l&#x27;argent, 75x sur SNDK, 50x sur l&#x27;ETF SOXL. Les actifs traditionnels pèsent 35 % du volume de perpétuels de Binance selon Richard Teng.</p>
+<div class="sc"><div class="u"><span class="k">▲ À surveiller</span>Volume et revenus accrus pour les plateformes ; argument pour COIN et HOOD dans la course aux produits « TradFi ».</div><div class="d"><span class="k">▼ À surveiller</span>Levier extrême sur SNDK et les métaux : liquidations possibles et volatilité accrue le week-end.</div></div>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">23:08</span><span class="w">Ven. 18 · The Block</span></div>
+<div class="body">
+<div class="top"><span class="name">La SEC autorise Equiniti et Bullish à convertir des actions en jetons</span><span class="tk">COIN</span><span class="tk">HOOD</span><span class="tk">CRCL</span><span class="sub">Sarah Wynn · The Block, 17:09 New York</span></div>
+<p class="txt">Lettre de non-action de la SEC : conversion entre action classique et forme tokenisée sans nouvel enregistrement. Après un avis similaire pour un ETF tokenisé de WisdomTree le 15 décembre. Ce n&#x27;est pas une règle générale.</p>
+<div class="sc"><div class="u"><span class="k">▲ À surveiller</span>Tokenisation des actions qui avance : soutien à COIN, HOOD, CRCL (règlement en stablecoins).</div><div class="d"><span class="k">▼ À surveiller</span>Avis au cas par cas, contesté au Sénat : effet de court terme limité.</div></div>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">15:52</span><span class="w">Dim. 20 · The Block</span></div>
+<div class="body">
+<div class="top"><span class="name">Le Sénat confirme quatre commissaires à la SEC et à la CFTC</span><span class="tk">COIN</span><span class="tk">HOOD</span><span class="sub">Sarah Wynn · The Block, 09:53 New York</span></div>
+<p class="txt">Deux démocrates et deux républicains rejoignent les deux régulateurs, jusqu&#x27;ici dirigés uniquement par des républicains. La démocrate Kristin Johnson (SEC) veut passer par la consultation publique, alors que l&#x27;« exemption innovation » sur les titres tokenisés est critiquée.</p>
+<div class="sc"><div class="u"><span class="k">▲ À surveiller</span>Régulateurs au complet : cadre plus stable pour les marchés de prédiction et la tokenisation.</div><div class="d"><span class="k">▼ À surveiller</span>Voix démocrates plus exigeantes : risque de ralentissement des allègements pour COIN, HOOD.</div></div>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">19:12</span><span class="w">Dim. 20 · The Block</span></div>
+<div class="body">
+<div class="top"><span class="name">Bitcoin : les développeurs s&#x27;opposent sur la mise à niveau anti-quantique</span><span class="tk">BTC</span><span class="tk">MSTR</span><span class="sub">Zack Abrams · The Block, 13:12 New York</span></div>
+<p class="txt">Deux projets (Waystone et Hashstone) proposent un nouveau type d&#x27;adresse résistant aux ordinateurs quantiques ; Pieter Wuille parle de « risque systémique » si l&#x27;on garde la seule courbe actuelle. Aucune date d&#x27;activation ; brouillons finaux visés en janvier. Bitcoin ≈ 46 700 $ sur la page.</p>
+<div class="sc"><div class="u"><span class="k">▲ À surveiller</span>Feuille de route claire : apaisement des craintes quantiques citées par JPMorgan, soutien à BTC et MSTR.</div><div class="d"><span class="k">▼ À surveiller</span>Désaccord prolongé : la crainte quantique reste un frein pour le bitcoin et les sociétés de trésorerie.</div></div>
+</div></div>
+</div>
+</section>
+<section>
+<h2>Analyses <span class="n">2</span></h2>
+<div class="list"><div class="ev">
+<div class="t"><span class="h">APOLLO</span><span class="w">Sam. 19 déc.</span></div>
+<div class="body">
+<div class="top"><span class="name">L&#x27;épargne retraite américaine parie sur la tech</span><span class="tk">NVDA</span><span class="tk">MSFT</span><span class="tk">GOOGL</span><span class="sub">Torsten Slok · Apollo, The Daily Spark</span></div>
+<p class="txt">Environ 60 % des adultes américains ont un compte retraite, investi à ≈ 75 % en actions dans les 401(k) ; avec la concentration des indices sur l&#x27;IA, le système parie de fait sur la hausse de la tech en 2027.</p>
+<div class="sc"><div class="u"><span class="k">▲ Scénario haussier</span>Flux réguliers des plans d&#x27;épargne : soutien structurel aux grandes valeurs IA. Horizon 2027, pas de niveaux.</div><div class="d"><span class="k">▼ Scénario baissier</span>Correction de l&#x27;IA qui frapperait le patrimoine des ménages et la consommation, amplifiant la baisse.</div></div>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">APOLLO</span><span class="w">Dim. 20 déc.</span></div>
+<div class="body">
+<div class="top"><span class="name">Japon : les ménages reviennent aux obligations d&#x27;État</span><span class="tk">USDJPY</span><span class="tk">MTPLF</span><span class="sub">Torsten Slok · Apollo, The Daily Spark</span></div>
+<p class="txt">Avec la hausse des taux japonais (BoJ à 1,5 % vendredi), les ménages ont doublé leurs avoirs en obligations d&#x27;État (JGB). Pas d&#x27;autre chiffre dans le texte.</p>
+<div class="sc"><div class="u"><span class="k">▲ Scénario haussier</span>Épargne japonaise rapatriée : yen soutenu, débouclage partiel du « carry trade ».</div><div class="d"><span class="k">▼ Scénario baissier</span>Moins d&#x27;achats japonais d&#x27;actifs étrangers : pression sur les Treasuries et les actifs risqués (bitcoin, Metaplanet). Pas de niveaux.</div></div>
+</div></div>
+</div>
+<p class="note">BlackRock : dernier commentaire du 14 décembre (déjà présenté). Glassnode : dernière analyse du 15 décembre. ING Think : rien de neuf depuis vendredi.</p>
+</section>
+<section>
+<h2>Matières premières <span class="n">3</span></h2>
+<div class="list"><div class="ev">
+<div class="t"><span class="h">ARGENT · OR</span><span class="w">Ven. 18 · Kitco</span></div>
+<div class="body">
+<div class="top"><span class="name">Streible : « nous avons peut-être vu les plus bas » sur l&#x27;or et l&#x27;argent</span><span class="tk">XAG</span><span class="tk">XAU</span><span class="tk">HL</span><span class="tk">CDE</span><span class="sub">Phillip Streible (Blue Line Futures) · Kitco, 21:22</span></div>
+<p class="txt">La baisse de 2026 vient du virage de la Fed vers les hausses ; il juge la Fed plus proche de la fin que prévu. Or ≈ 3 670 $, argent ≈ 43 $ ; plus bas du 25 novembre : 3 454 $ et 38,44 $. L&#x27;argent serait le pari à plus fort levier.</p>
+<div class="sc"><div class="u"><span class="k">▲ Scénario haussier</span>Retournement plus tôt que fin 2027, possiblement après une hausse de la Fed en janvier ; argent vers 50-55 $ (exemple d&#x27;options à mai 2027).</div><div class="d"><span class="k">▼ Scénario baissier</span>Retour sous les plus bas de novembre : 3 454 $ sur l&#x27;or, 38,44 $ sur l&#x27;argent.</div></div>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">OR</span><span class="w">Ven. 18 · Kitco</span></div>
+<div class="body">
+<div class="top"><span class="name">Sondage Kitco : Wall Street se met en retrait avant les fêtes</span><span class="tk">XAU</span><span class="tk">NEM</span><span class="tk">FNV</span><span class="sub">Ernest Hoffman · Kitco News, 23:32</span></div>
+<p class="txt">13 analystes : 23 % haussiers, 31 % baissiers, 46 % neutres ; particuliers partagés (38 % / 38 %). Or à 3 657 $ (−0,7 % sur la semaine), entre 3 613 et 3 747 $.</p>
+<div class="sc"><div class="u"><span class="k">▲ Scénario haussier</span>Supports tenus (3 570-3 600 $ selon Chandler, 3 500 $ selon Stanley) : remontée vers 3 748 $ puis 3 802 $.</div><div class="d"><span class="k">▼ Scénario baissier</span>Dernier plus bas sous ≈ 3 453 $ (StoneX) ; FxPro vise 3 200-3 300 $ d&#x27;ici fin mars 2027.</div></div>
+</div></div>
+<div class="ev">
+<div class="t"><span class="h">OR · DOLLAR</span><span class="w">Ven. 18 · Kitco</span></div>
+<div class="body">
+<div class="top"><span class="name">Le dollar défend sa cassure, l&#x27;or teste ses supports</span><span class="tk">XAU</span><span class="tk">DXY</span><span class="sub">Anna Radomska · Kitco, 23:54</span></div>
+<p class="txt">Avantage technique aux vendeurs tant que l&#x27;or ne reprend pas ses gaps baissiers ; le dollar tient son support après un plus haut de 21 mois.</p>
+<div class="sc"><div class="u"><span class="k">▲ Scénario haussier</span>Or au-dessus de 3 717-3 746 $ (gaps baissiers) : perspective baissière invalidée ; dollar sous 105,38.</div><div class="d"><span class="k">▼ Scénario baissier</span>Clôture sous 3 638,80 $ : cap sur 3 627,70-3 633 $ ; dollar au-dessus de 105,72 puis 106,65.</div></div>
+</div></div>
+</div>
+<p class="note">Pétrole et gaz : pas d&#x27;analyse signée avec niveaux depuis vendredi (dernier Commodities Feed d&#x27;ING du 11 décembre). Faits : voir la section Autres événements.</p>
+<div class="list"><div class="empty"><b>Cacao :</b> 5 612,52 $/t (5 239,01 €/t), dernier prix ICCO publié, du 17 décembre 2026, en hausse de 4,4 % par rapport au 16 décembre ; pas d'analyse récente fiable — rien à signaler.</div></div>
+</section>
+<div class="sources">
+  <strong>Sources</strong>
+  <span><a href="https://raw.githubusercontent.com/stephanebois161-art/veille-marches/donnees/donnees/calendrier.json">Fichier préparé (17 déc., écarté)</a> · <a href="https://www.abcbourse.com/marches/newsContent/707904">Agefi-DJ agenda</a> · <a href="https://investrade.com/weekly-event-calendar-12-21-2026-12-25-2026/">investrade</a> · <a href="https://en.oninvest.com/article/u-s-inflation-and-anthropic-s-debut-on-the-nasdaq-100-what-investors-can-expect-this-week">Oninvest</a> · <a href="https://investinglive.com/news/us-november-consumer-confidence-103-3-vs-92-5-expected/">investinglive</a> · <a href="https://www.financecalendar.com/event/us-consumer-confidence-december-2026/">financecalendar</a> · <a href="https://tradingeconomics.com/articles/12182026183700.htm">Trading Economics</a> · <a href="https://www.fxstreet.com/analysis/holiday-week-begins-on-a-quiet-note-202612210639">Danske via FXStreet</a> · <a href="https://www.aljazeera.com/news/2026/12/21/us-senate-passes-chip-export-controls-amid-nvidia-scandal">Al Jazeera</a> · <a href="https://www.investing.com/news/commodities-news/oil-rises-as-iran-tanker-attacks-fuel-supply-disruption-concerns-5097436">Investing.com (pétrole)</a> · <a href="https://www.boursorama.com/bourse/actualites/seance-sans-relief-en-vue-en-europe-les-fetes-de-noel-en-approche-9ba2542c5263db4c8b139d3d3395f2c0">Reuters via Boursorama</a> · <a href="https://www.abcbourse.com/marches/l-europe-attendue-en-ordre-disperse_707936">ABC Bourse</a> · <a href="https://www.renaissancecapital.com/IPO-Center/News/123087/US-IPO-Week-Ahead-Quiet-December-IPO-market-continues">Renaissance Capital</a> · <a href="https://www.digrin.com/stocks/earnings_calendar/2026-12-22">digrin</a> · <a href="https://www.theblock.co/news/markets/2026-12-18-binance-adding-usdc-settled-perpetuals-chip-stocks-precious-metals-456186">The Block (Binance)</a> · <a href="https://www.theblock.co/news/regulation/2026-12-18-sec-staff-issues-no-action-letter-letting-equiniti-bullish-convert-shares-tokens-456203">The Block (SEC)</a> · <a href="https://www.theblock.co/news/regulation/2026-12-20-senate-confirms-sec-cftc-commissioners-crypto-prediction-markets-oversight-looms-451179">The Block (SEC/CFTC)</a> · <a href="https://www.theblock.co/news/ecosystems/2026-12-20-bitcoin-developers-clash-over-hashstone-quantum-upgrade-as-waystone-co-author-warns-of-systemic-risk-456236">The Block (quantique)</a> · <a href="https://www.apollo.com/wealth/insights-news/insights/daily-spark/US-retirement-savings-are-not-diversified">Apollo (retraite)</a> · <a href="https://www.apollo.com/wealth/insights-news/insights/daily-spark/japan-households-return-to-jgbs-as-interest-rates-rise">Apollo (Japon)</a> · <a href="https://www.kitco.com/opinion/2026-12-18/2027-gold-and-silver-outlook-and-way-you-could-play-it">Kitco (Streible)</a> · <a href="https://www.kitco.com/news/article/2026-12-18/wall-street-stampedes-sidelines-ahead-holidays-main-street-perfectly">Kitco (sondage)</a> · <a href="https://www.kitco.com/opinion/2026-12-18/dollar-bulls-defend-breakout-can-gold-hold-support">Kitco (Radomska)</a> · <a href="https://www.icco.org/">ICCO</a></span>
+  <span>Ceci n'est pas un conseil en investissement.</span>
+</div>
+
+</div>
+</main>
+
+</body>
+</html>
